@@ -28,12 +28,17 @@ fn adapter_connects_view_and_controller() {
     assert_eq!(first.name, "温度");
     assert_eq!(first.value_text, "41.0 ℃");
     assert_eq!(first.level, ui::AlarmLevel::Alarm);
-    assert_eq!(rows.row_data(1).unwrap().level, ui::AlarmLevel::Warning);
+    assert!(first.can_acknowledge, "未確認の警報は確認できる");
+    let second = rows.row_data(1).unwrap();
+    assert_eq!(second.level, ui::AlarmLevel::Warning);
+    assert!(!second.can_acknowledge, "警告は確認の対象外");
     assert_eq!(adapter_global.get_unacknowledged_alarms(), 1);
 
     // UI から呼ばれるのと同じコールバックを呼ぶ → コントローラーが状態を変える → Global に戻る
     adapter_global.invoke_acknowledge(0);
-    assert!(rows.row_data(0).unwrap().acknowledged);
+    let first = rows.row_data(0).unwrap();
+    assert!(first.acknowledged);
+    assert!(!first.can_acknowledge, "確認した後は押せない");
     assert_eq!(adapter_global.get_unacknowledged_alarms(), 0);
     assert_eq!(controller.unacknowledged_alarms(), 0);
 }

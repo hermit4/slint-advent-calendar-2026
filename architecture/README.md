@@ -4,7 +4,7 @@
 
 | パス | 役割 |
 |---|---|
-| `core/`(`sensor-core`) | UI に依存しないロジック(しきい値の判定、警報の確認、固定シードのダミーデータ)。slint に依存しない |
+| `core/`(`sensor-core`) | UI に依存しないロジック(しきい値の判定、警報を確認できるかの判断、固定シードのダミーデータ)。slint に依存しない |
 | `app/ui/adapters.slint` | 境界の Global `MonitorAdapter` と、表示用の型 `SensorRow`・`AlarmLevel` |
 | `app/ui/main.slint`、`theme.slint`、`views/` | ビュー |
 | `app/slint-project.json` | edition(1.19)と入口のファイル。`slint-viewer` やエディターのプレビューが読む |
@@ -15,6 +15,7 @@
 ## 使い方
 ```sh
 # 必要なもの(Ubuntu の例): libfontconfig-dev(Slint の既定の構成で必要)
+cargo test -p sensor-core --locked   # ロジックだけ(Slint はビルドしない)
 cargo test --workspace --locked      # ディスプレイが無くても通る
 cargo run -p sensor-monitor --locked # 1 秒ごとにダミーデータで更新
 SENSOR_SEED=17 SENSOR_INTERVAL_SEC=3600 cargo run -p sensor-monitor --locked  # 最初から警報が出る値で止めておく

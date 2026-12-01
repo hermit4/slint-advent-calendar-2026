@@ -1,5 +1,5 @@
 import { Button } from "std-widgets.slint";
-import { MonitorAdapter, AlarmLevel } from "../adapters.slint";
+import { MonitorAdapter } from "../adapters.slint";
 import { Theme } from "../theme.slint";
 
 export component SensorList {
@@ -15,7 +15,7 @@ export component SensorList {
             Text { text: row.value-text; horizontal-stretch: 1; vertical-alignment: center; }
             Button {
                 text: row.acknowledged ? @tr("確認済み") : @tr("確認");
-                enabled: row.level == AlarmLevel.alarm && !row.acknowledged;
+                enabled: row.can-acknowledge;
                 clicked => { MonitorAdapter.acknowledge(index); }
             }
         }

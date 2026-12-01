@@ -35,6 +35,8 @@ pub fn connect(window: &ui::MainWindow, controller: &MonitorController) {
 }
 
 fn to_row(s: Sensor) -> ui::SensorRow {
+    // 判断は core のものをそのまま渡す(ここで条件を書き直さない)
+    let can_acknowledge = s.can_acknowledge();
     ui::SensorRow {
         name: s.name.into(),
         value_text: format!("{:.1} {}", s.value, s.unit).into(),
@@ -44,5 +46,6 @@ fn to_row(s: Sensor) -> ui::SensorRow {
             Level::Alarm => ui::AlarmLevel::Alarm,
         },
         acknowledged: s.acknowledged,
+        can_acknowledge,
     }
 }

@@ -55,6 +55,11 @@ impl Sensor {
             acknowledged: false,
         }
     }
+
+    /// 警報を確認できるか(警報で、まだ確認していない)。確認の可否の判断はここだけに置く。
+    pub fn can_acknowledge(&self) -> bool {
+        self.level == Level::Alarm && !self.acknowledged
+    }
 }
 
 /// センサーの一覧と、その更新。
@@ -101,7 +106,7 @@ impl Monitor {
     /// 警報を確認済みにする。警報でない行や、範囲外の番号なら false。
     pub fn acknowledge(&mut self, index: usize) -> bool {
         match self.sensors.get_mut(index) {
-            Some(s) if s.level == Level::Alarm && !s.acknowledged => {
+            Some(s) if s.can_acknowledge() => {
                 s.acknowledged = true;
                 true
             }
@@ -109,12 +114,9 @@ impl Monitor {
         }
     }
 
-    /// 未確認の警報の数。
+    /// 未確認の警報の数(= 確認できる警報の数)。確認の条件を変えるときは、この数の意味も見直す。
     pub fn unacknowledged_alarms(&self) -> usize {
-        self.sensors
-            .iter()
-            .filter(|s| s.level == Level::Alarm && !s.acknowledged)
-            .count()
+        self.sensors.iter().filter(|s| s.can_acknowledge()).count()
     }
 }
 
@@ -227,6 +229,19 @@ mod tests {
         assert!(!m.acknowledge(0), "二重に確認しない");
         assert_eq!(m.unacknowledged_alarms(), 0);
         assert!(!m.acknowledge(5), "範囲外");
+    }
+
+    #[test]
+    fn can_acknowledge_only_unacknowledged_alarms() {
+        let mut m = monitor();
+        m.update(&[20.0]);
+        assert!(!m.get(0).unwrap().can_acknowledge(), "正常");
+        m.update(&[36.0]);
+        assert!(!m.get(0).unwrap().can_acknowledge(), "警告");
+        m.update(&[41.0]);
+        assert!(m.get(0).unwrap().can_acknowledge(), "未確認の警報");
+        m.acknowledge(0);
+        assert!(!m.get(0).unwrap().can_acknowledge(), "確認済みの警報");
     }
 
     #[test]
