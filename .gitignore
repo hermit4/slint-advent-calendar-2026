@@ -1,0 +1,5 @@
+target/
+binary-size/results/bin-*
+binary-size/results/logs/
+binary-size/results/shots/
+binary-size/results/build.*.csv

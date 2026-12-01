@@ -1,0 +1,21 @@
+2026-12-02T01:45:56+09:00
+Linux 6.8.0-149-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+cargo 1.96.0 (30a34c682 2026-05-25)
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+linker: rustc 同梱の rust-lld(リンクのログの -fuse-ld=lld より)
+(参考: 実ディスプレイ :0 の glxinfo) OpenGL renderer string: Mesa Intel(R) Arc(tm) Graphics (MTL)
+(参考: 実ディスプレイ :0 の glxinfo) OpenGL version string: 4.6 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5
+Xvfb(:97)上の OpenGL: Mesa を使う(実行中に libgallium・libLLVM を読み込んだことを /proc/<pid>/maps で確認)。Xvfb は GPU を使わないので、ソフトウェア実装(llvmpipe)と推定(未確認)。
+libinput-dev:amd64 1.25.0-1ubuntu3.7
+nproc: 22
+libqt5core5t64:amd64 5.15.13+dfsg-1ubuntu1
+xvfb 2:21.1.12-1ubuntu1.9
+model name	: Intel(R) Core(TM) Ultra 7 155H

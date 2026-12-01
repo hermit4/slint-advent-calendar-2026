@@ -1,0 +1,117 @@
+[package]
+name = "binary-size"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "Slint のバイナリサイズ比較用のサンプル(Slint Advent Calendar 2026)"
+
+[dependencies]
+# 既定の feature を切り、下の [features] で構成ごとに選ぶ
+slint = { version = "=1.19.1", default-features = false }
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[features]
+default = []
+# 1. Slint の既定の feature すべて
+f-default = ["slint/default"]
+# 2. 既定から accessibility と system-tray を外す
+f-default-no-a11y-tray = ["slint/compat-1-2", "slint/std", "slint/backend-default", "slint/renderer-femtovg", "slint/renderer-software"]
+# 3. バックエンドの比較(レンダラーはソフトウェアに固定)
+f-winit-sw = ["slint/compat-1-18", "slint/std", "slint/backend-winit", "slint/renderer-software"]
+f-x11-sw = ["slint/compat-1-18", "slint/std", "slint/backend-winit-x11", "slint/renderer-software"]
+f-wayland-sw = ["slint/compat-1-18", "slint/std", "slint/backend-winit-wayland", "slint/renderer-software"]
+# LinuxKMS: noseat は 1.19.1 で非推奨(= backend-linuxkms-libinput)。素の backend-linuxkms は libseat も libinput も含まない
+f-kms-bare-sw = ["slint/compat-1-18", "slint/std", "slint/backend-linuxkms", "slint/renderer-software"]
+f-kms-sw = ["slint/compat-1-18", "slint/std", "slint/backend-linuxkms-noseat", "slint/renderer-software"]
+f-qt = ["slint/compat-1-18", "slint/std", "slint/backend-qt"]
+# 4. レンダラーの比較(バックエンドは winit の X11 のみに固定)
+f-x11-femtovg = ["slint/compat-1-18", "slint/std", "slint/backend-winit-x11", "slint/renderer-femtovg"]
+f-x11-skia = ["slint/compat-1-18", "slint/std", "slint/backend-winit-x11", "slint/renderer-skia"]
+# Skia を OpenGL のみで使う
+f-x11-skia-gl = ["slint/compat-1-18", "slint/std", "slint/backend-winit-x11", "slint/renderer-skia-opengl"]
+
+# プロファイル(release を基準に 1 項目ずつ変える)
+[profile.r-strip]
+inherits = "release"
+strip = true
+
+[profile.r-lto-thin]
+inherits = "release"
+lto = "thin"
+
+[profile.r-lto-fat]
+inherits = "release"
+lto = "fat"
+
+[profile.r-os]
+inherits = "release"
+opt-level = "s"
+
+[profile.r-oz]
+inherits = "release"
+opt-level = "z"
+
+[profile.r-cgu1]
+inherits = "release"
+codegen-units = 1
+
+[profile.r-abort]
+inherits = "release"
+panic = "abort"
+
+# すべて組み合わせる
+[profile.r-all]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# 組み合わせ(strip を共通にして、ほかの項目を足していく)
+[profile.c-os-strip]
+inherits = "release"
+opt-level = "s"
+strip = true
+
+[profile.c-oz-strip]
+inherits = "release"
+opt-level = "z"
+strip = true
+
+[profile.c-fat-strip]
+inherits = "release"
+lto = "fat"
+strip = true
+
+[profile.c-fat-oz-strip]
+inherits = "release"
+lto = "fat"
+opt-level = "z"
+strip = true
+
+[profile.c-fat-oz-cgu1-strip]
+inherits = "release"
+lto = "fat"
+opt-level = "z"
+codegen-units = 1
+strip = true
+
+# r-all から panic = "abort" だけを外したもの(パニック時の巻き戻しを残す)
+[profile.c-all-unwind]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.c-all-os]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

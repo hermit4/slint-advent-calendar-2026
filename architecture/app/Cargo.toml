@@ -1,0 +1,17 @@
+[package]
+name = "sensor-monitor"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+sensor-core = { path = "../core" }
+slint = "=1.19.1"
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[dev-dependencies]
+# 表示なしで Slint のコンポーネントを動かすためのテスト用バックエンド(i- で始まる内部向けのクレート)
+i-slint-backend-testing = "=1.19.1"

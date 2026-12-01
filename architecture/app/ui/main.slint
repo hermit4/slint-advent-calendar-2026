@@ -1,0 +1,23 @@
+import { VerticalBox } from "std-widgets.slint";
+import { MonitorAdapter, SensorRow, AlarmLevel } from "adapters.slint";
+import { SensorList } from "views/sensor-list.slint";
+
+// Rust から使う Global と型は、メインのコンポーネントと同じファイルから export する
+export { MonitorAdapter, SensorRow, AlarmLevel }
+
+export component MainWindow inherits Window {
+    title: "sensor-monitor";
+    preferred-width: 360px;
+    // テスト用: プレビュー用のコンパイルかどうか(アプリでは false)
+    out property <bool> preview-mode: Platform.uses-mock-data;
+
+    VerticalBox {
+        Text {
+            text: MonitorAdapter.unacknowledged-alarms > 0
+                ? @tr("未確認の警報: {} 件", MonitorAdapter.unacknowledged-alarms)
+                : @tr("未確認の警報はありません");
+            font-size: 16px;
+        }
+        SensorList { }
+    }
+}

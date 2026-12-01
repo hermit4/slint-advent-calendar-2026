@@ -1,0 +1,25 @@
+// ビュー(.slint)とロジック(Rust)の境界。Rust のロジックとのやり取りは、この Global を通す。
+
+export enum AlarmLevel { normal, warning, alarm }
+
+// 表示用の 1 行。値は Rust 側で文字列にしてから渡す。
+export struct SensorRow {
+    name: string,
+    value-text: string,
+    level: AlarmLevel,
+    acknowledged: bool,
+}
+
+export global MonitorAdapter {
+    // プレビュー(live-preview や slint-viewer)のときだけダミーデータが入る。
+    // Platform.uses-mock-data はコンパイル時に決まる定数なので、アプリでは空の配列になる。
+    in property <[SensorRow]> sensors: Platform.uses-mock-data ? [
+        { name: "温度", value-text: "36.5 ℃", level: AlarmLevel.warning },
+        { name: "湿度", value-text: "88.0 %", level: AlarmLevel.alarm },
+        { name: "気圧", value-text: "1013.2 hPa", level: AlarmLevel.normal },
+    ] : [];
+    in property <int> unacknowledged-alarms: Platform.uses-mock-data ? 1 : 0;
+
+    // 操作はコールバックで Rust に渡す(UI は状態を直接書き換えない)
+    callback acknowledge(index: int);
+}

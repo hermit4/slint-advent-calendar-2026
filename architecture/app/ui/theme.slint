@@ -1,0 +1,13 @@
+import { AlarmLevel } from "adapters.slint";
+
+export global Theme {
+    out property <color> normal: #2e7d32;
+    out property <color> warning: #f9a825;
+    out property <color> alarm: #c62828;
+
+    public pure function level-color(level: AlarmLevel) -> color {
+        if level == AlarmLevel.alarm { return root.alarm; }
+        if level == AlarmLevel.warning { return root.warning; }
+        root.normal
+    }
+}

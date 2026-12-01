@@ -1,0 +1,33 @@
+// バイナリサイズ比較用のカウンター。すべての構成で同じ UI を使う。
+import { Button, Slider, VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    title: "binary-size";
+    preferred-width: 320px;
+    preferred-height: 200px;
+    in-out property <int> counter: 0;
+    callback increment();
+
+    VerticalBox {
+        Text {
+            text: "Count: \{root.counter}";
+            font-size: 24px;
+            horizontal-alignment: center;
+        }
+        HorizontalBox {
+            Button {
+                text: "+1";
+                clicked => { root.increment(); }
+            }
+            Button {
+                text: "Reset";
+                clicked => { root.counter = 0; }
+            }
+        }
+        Slider {
+            minimum: 0;
+            maximum: 100;
+            value: root.counter;
+        }
+    }
+}

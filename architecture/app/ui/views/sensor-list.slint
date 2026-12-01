@@ -1,0 +1,23 @@
+import { Button } from "std-widgets.slint";
+import { MonitorAdapter, AlarmLevel } from "../adapters.slint";
+import { Theme } from "../theme.slint";
+
+export component SensorList {
+    VerticalLayout {
+        spacing: 6px;
+        for row[index] in MonitorAdapter.sensors: HorizontalLayout {
+            spacing: 8px;
+            Rectangle {
+                width: 12px;
+                background: Theme.level-color(row.level);
+            }
+            Text { text: row.name; width: 60px; vertical-alignment: center; }
+            Text { text: row.value-text; horizontal-stretch: 1; vertical-alignment: center; }
+            Button {
+                text: row.acknowledged ? @tr("確認済み") : @tr("確認");
+                enabled: row.level == AlarmLevel.alarm && !row.acknowledged;
+                clicked => { MonitorAdapter.acknowledge(index); }
+            }
+        }
+    }
+}
