@@ -1,16 +1,16 @@
-# 2026-12-02T09:10Z Slint 1.19.1(ビルド済みバイナリ)、Xvfb、リリースビルド、ウォームアップ 1 秒、測定 2 秒
-cpp mode=idle gap_max_ms=10.4 gap_n=199
+# 2026-12-02T09:12Z Slint 1.19.1(ビルド済みバイナリ)、Xvfb、リリースビルド、ウォームアップ 1 秒、測定 2 秒
+cpp mode=idle gap_max_ms=10.4 gap_n=198
+cpp mode=idle gap_max_ms=10.5 gap_n=198
 cpp mode=idle gap_max_ms=10.3 gap_n=199
-cpp mode=idle gap_max_ms=10.3 gap_n=199
-cpp mode=ui-block gap_max_ms=1009.1 gap_n=99
-cpp mode=ui-block gap_max_ms=1009.3 gap_n=99
-cpp mode=ui-block gap_max_ms=1009.3 gap_n=99
-cpp mode=worker gap_max_ms=10.3 gap_n=199
-cpp mode=worker gap_max_ms=10.3 gap_n=199
-cpp mode=worker gap_max_ms=10.3 gap_n=199
-cpp mode=worker-blocking gap_max_ms=10.3 gap_n=199 blocking_invoke の戻り値(counter)=42
-cpp mode=worker-blocking gap_max_ms=10.3 gap_n=198 blocking_invoke の戻り値(counter)=42
-cpp mode=worker-blocking gap_max_ms=10.3 gap_n=198 blocking_invoke の戻り値(counter)=42
+cpp mode=ui-block gap_max_ms=1009.2 gap_n=99
+cpp mode=ui-block gap_max_ms=1008.7 gap_n=99
+cpp mode=ui-block gap_max_ms=1008.6 gap_n=99
+cpp mode=worker gap_max_ms=10.3 gap_n=198
+cpp mode=worker gap_max_ms=10.5 gap_n=198
+cpp mode=worker gap_max_ms=10.3 gap_n=198
+cpp mode=worker-blocking gap_max_ms=10.4 gap_n=198 blocking_invoke の戻り値(counter)=42
+cpp mode=worker-blocking gap_max_ms=10.4 gap_n=199 blocking_invoke の戻り値(counter)=42
+cpp mode=worker-blocking gap_max_ms=10.4 gap_n=198 blocking_invoke の戻り値(counter)=42
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
@@ -28,3 +28,4 @@ cpp mode=join-deadlock UI スレッドが join で待っている間に、ワー
 cpp mode=join-deadlock UI スレッドが join で待っている間に、ワーカーが blocking_invoke_from_event_loop を呼ぶと、2 秒たっても終わらなかった(デッドロック)
 cpp cycle=strong 強い参照を手放した後に、コンポーネントが残っているか: 残っている(解放されていない)
 cpp cycle=weak 強い参照を手放した後に、コンポーネントが残っているか: 解放された
+cpp worker_example ワーカーが読んだ値=100(期待 100) UI の値=100

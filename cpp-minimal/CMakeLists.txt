@@ -25,3 +25,4 @@ slint_target_sources(cpp_minimal .)
 # 以下は 6〜7 章の確認用(スレッドと参照の循環)。最小例だけなら不要
 add_subdirectory(threads)
 add_subdirectory(cycle)
+add_subdirectory(worker)

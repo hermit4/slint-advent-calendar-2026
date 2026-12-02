@@ -12,4 +12,5 @@ for m in idle ui-block worker worker-blocking ui-deadlock update-check blocking-
   for r in 1 2 3; do DISPLAY=:91 timeout 20 "./$B/threads/thread_demo" $m 2>&1 | grep -v "libEGL warning" | tee -a "$LOG"; done
 done
 for m in strong weak; do DISPLAY=:91 timeout 20 "./$B/cycle/cycle_demo" $m 2>&1 | grep -v "libEGL warning" | tee -a "$LOG"; done
+DISPLAY=:91 timeout 20 "./$B/worker/worker_example" 2>&1 | grep -v "libEGL warning" | tee -a "$LOG"
 kill $XP
