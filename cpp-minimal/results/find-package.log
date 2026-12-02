@@ -1,0 +1,6 @@
+find_package(Slint 1.19 QUIET): 見つかった(Slint_VERSION=1.19.1)
+find_package(Slint 1.19.1 QUIET): 見つかった(Slint_VERSION=1.19.1)
+find_package(Slint 1.19.1 EXACT QUIET): 見つかった(Slint_VERSION=1.19.1)
+find_package(Slint 1.19.2 EXACT QUIET): 見つからない
+find_package(Slint 1.20 QUIET): 見つからない
+find_package(Slint 2.0 QUIET): 見つからない

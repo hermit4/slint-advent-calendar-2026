@@ -28,9 +28,30 @@ CM
   } 2>&1 | sed "s#$W#<work>#g; s#$PREFIX#<prefix>#g; s#$HOME#~#g" | tee -a "$LOG"
   rm -rf "$W"
 }
+# 同じ .slint を、同じディレクトリの 2 つのターゲットに渡す(生成先が同じになる)
+try2() {
+  local W; W=$(mktemp -d); cp -r slint-project.json ui src "$W"/
+  cat > "$W/CMakeLists.txt" <<CM
+cmake_minimum_required(VERSION 3.21)
+project(v LANGUAGES CXX)
+find_package(Slint 1.19 REQUIRED)
+add_executable(v1 src/main.cpp)
+target_link_libraries(v1 PRIVATE Slint::Slint)
+slint_target_sources(v1 ui/main.slint)
+add_executable(v2 src/main.cpp)
+target_link_libraries(v2 PRIVATE Slint::Slint)
+slint_target_sources(v2 ui/main.slint)
+CM
+  {
+    echo "=== 同じ .slint を、同じディレクトリの 2 つのターゲットに渡す"
+    (cd "$W" && cmake -S . -B b -G Ninja -DCMAKE_PREFIX_PATH="$PREFIX" 2>&1 | grep -E "CMake Error" -A6 | head -8)
+  } 2>&1 | sed "s#$W#<work>#g; s#$PREFIX#<prefix>#g; s#$HOME#~#g" | tee -a "$LOG"
+  rm -rf "$W"
+}
 try "ファイルを渡す" "ui/main.slint"
 try "ディレクトリを渡す(slint-project.json あり)" "."
 try "プロジェクトファイルを渡す" "slint-project.json"
 try "ディレクトリを渡す(slint-project.json なし)" "." nopj
 try "NAMESPACE ui" "ui/main.slint NAMESPACE ui"
 try "COMPILATION_UNITS 4" "ui/main.slint COMPILATION_UNITS 4"
+try2

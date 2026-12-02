@@ -18,8 +18,14 @@ cmake --build build-prebuilt
 |---|---|---|
 | `scripts/build-fetch.sh` | FetchContent でビルドし、所要時間を記録(ネットワークが要る) | `results/build-fetch.log` |
 | `scripts/build-prebuilt.sh` | ビルド済みバイナリを取得してビルドし、所要時間を記録(ネットワークが要る) | `results/build-prebuilt.log` |
+| `scripts/find-package-check.sh` | `find_package(Slint …)` の書き方(`1.19`、`1.19.1 EXACT` など)で、ビルド済みバイナリが見つかるか(`PREFIX` が要る) | `results/find-package.log` |
+| `scripts/build-no-rust.sh` | rustc、cargo が PATH に無い環境(`env -i`、HOME を空にする)で、ビルド済みバイナリを使ってビルドし、実行する。ビルドと実行を別に記録(ネットワークが要る) | `results/build-no-rust.log` |
 | `scripts/compare-headers.sh` | FetchContent 版とビルド済みバイナリ版の生成物(`main.h`、`slint_generated_main_1.cpp`)の比較 | `results/compare-headers.log` |
 | `scripts/variants.sh` | `slint_target_sources` の渡し方、`NAMESPACE`、`COMPILATION_UNITS` で何が生成されるか(`PREFIX` が要る) | `results/variants.log` |
-| `scripts/threads.sh` | ワーカーからの更新、`blocking_invoke_from_event_loop`、10ms の Timer の最大の間隔(`PREFIX` が要る。Xvfb) | `results/threads.log` |
+| `scripts/threads.sh` | スレッド(Timer の最大の間隔、ワーカーからの更新の読み戻し、`blocking_invoke_from_event_loop`、`join` とデッドロック)と、強い参照の循環の確認(`PREFIX` が要る。Xvfb) | `results/threads.log` |
 
 `images/cpp-minimal.png` は、Xvfb 上で起動し、ボタンを 2 回クリックしたあと(Counter が 42 から 44)の画面です。ログの `libEGL warning`(Xvfb が DRI3 に対応していない旨)は、`threads.sh` で取り除いています。
+
+## ライセンス
+
+このディレクトリのコード、スクリプト、画像は、リポジトリの `LICENSE`(MIT)です。依存している Slint 本体は別のライセンス(ソースの SPDX 表記は `GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0`)で、MIT ではありません。ビルドした実行ファイルを配布する場合は、[Slint のライセンス](https://github.com/slint-ui/slint/blob/v1.19.1/LICENSE.md)に従ってください。

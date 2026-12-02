@@ -1,12 +1,12 @@
 === ファイルを渡す: slint_target_sources(v ui/main.slint)
 生成物: main.h slint_generated_main_1.cpp 
-名前空間 ui の宣言: 0  ビルド: 1.73 秒
+名前空間 ui の宣言: 0  ビルド: 1.76 秒
 === ディレクトリを渡す(slint-project.json あり): slint_target_sources(v .)
 生成物: main.h slint_generated_main_1.cpp 
-名前空間 ui の宣言: 0  ビルド: 1.82 秒
+名前空間 ui の宣言: 0  ビルド: 1.80 秒
 === プロジェクトファイルを渡す: slint_target_sources(v slint-project.json)
 生成物: main.h slint_generated_main_1.cpp 
-名前空間 ui の宣言: 0  ビルド: 1.76 秒
+名前空間 ui の宣言: 0  ビルド: 1.78 秒
 === ディレクトリを渡す(slint-project.json なし): slint_target_sources(v .)
 CMake Error at <prefix>/lib/cmake/Slint/SlintMacro.cmake:23 (file):
   file failed to open for reading (No such file or directory):
@@ -14,13 +14,21 @@ CMake Error at <prefix>/lib/cmake/Slint/SlintMacro.cmake:23 (file):
 --
 ninja: error: loading 'build.ninja': No such file or directory
 生成物: 
-名前空間 ui の宣言:   ビルド: .017 秒
+名前空間 ui の宣言:   ビルド: .014 秒
 === NAMESPACE ui: slint_target_sources(v ui/main.slint NAMESPACE ui)
 <work>/src/main.cpp:7:15: error: ‘AppWindow’ has not been declared
 <work>/src/main.cpp:10:54: error: ‘Reading’ was not declared in this scope; did you mean ‘ui::Reading’?
 <work>/src/main.cpp:10:54: error: template argument 1 is invalid
 生成物: main.h slint_generated_main_1.cpp 
-名前空間 ui の宣言: 2  ビルド: 1.71 秒
+名前空間 ui の宣言: 2  ビルド: 1.72 秒
 === COMPILATION_UNITS 4: slint_target_sources(v ui/main.slint COMPILATION_UNITS 4)
 生成物: main.h slint_generated_main_1.cpp slint_generated_main_2.cpp slint_generated_main_3.cpp slint_generated_main_4.cpp 
-名前空間 ui の宣言: 0  ビルド: 1.49 秒
+名前空間 ui の宣言: 0  ビルド: 1.56 秒
+=== 同じ .slint を、同じディレクトリの 2 つのターゲットに渡す
+CMake Error at <prefix>/lib/cmake/Slint/SlintMacro.cmake:156 (add_custom_command):
+  Attempt to add a custom rule to output
+
+    <work>/b/main.h.rule
+
+  which already has a custom rule.
+Call Stack (most recent call first):

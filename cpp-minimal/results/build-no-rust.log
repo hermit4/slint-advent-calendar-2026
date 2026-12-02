@@ -1,0 +1,17 @@
+# 2026-12-02T09:09Z Linux 6.8.0-149-generic x86_64(Docker などは使わず、PATH と HOME を絞った同じ PC の環境)
+== 環境の確認
+rustc: なし  cargo: なし  rustup: なし
+ディレクトリ ~/.cargo の有無(HOME は空): なし
+cmake: cmake version 3.28.3  g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== 取得と展開
+取得と展開: 成功
+== configure(find_package(Slint 1.19.1 EXACT) で見つかるか)
+-- Configuring done (0.2s)
+Slint_DIR: Slint_DIR:PATH=<prefix>/lib/cmake/Slint
+== ビルド(.slint から C++ を生成し、コンパイルしてリンクする)
+ビルド: 成功
+生成物: main.h slint_generated_main_1.cpp 
+ビルドログの中の cargo / rustc の件数: 0
+== 実行(Xvfb 上で 3 秒起動し続けるか。ライブラリの探索: ビルドディレクトリの RPATH)
+ldd で見つからない共有ライブラリ: 0 件
+実行: 終了コード 124(124 は、3 秒たっても終了せず timeout で止めた = 起動し続けた)
