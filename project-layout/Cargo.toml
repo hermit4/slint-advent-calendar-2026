@@ -1,0 +1,16 @@
+[package]
+name = "project-layout"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+slint = "=1.19.1"
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[dev-dependencies]
+# 表示なしで Slint のコンポーネントを動かすためのテスト用バックエンド(i- で始まる内部向けのクレート)
+i-slint-backend-testing = "=1.19.1"

@@ -1,0 +1,11 @@
+export component Card inherits Rectangle {
+    in property <string> title;
+    background: white;
+    border-radius: 6px;
+    VerticalLayout {
+        padding: 8px;
+        spacing: 6px;
+        Text { text: root.title; font-weight: 700; }
+        @children
+    }
+}

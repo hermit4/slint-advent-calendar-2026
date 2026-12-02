@@ -1,0 +1,14 @@
+// エディション 1.19 の挙動を見るための部品。
+// どの state も当てはまらないとき、inner の height は既定のまま(1.19)か 0px(1.18)になる。
+export component Probe inherits Rectangle {
+    in property <bool> compact;
+    out property <length> inner-height: inner.height;
+    width: 100px;
+    height: 100px;
+    inner := Rectangle {
+        background: #2a6f97;
+        states [
+            small when compact: { height: 20px; }
+        ]
+    }
+}

@@ -1,0 +1,14 @@
+import { Theme } from "../theme/theme.slint";
+
+// 構造体も export して、別ファイルから使えるようにする。
+export struct Stat {
+    name: string,
+    value: int,
+}
+
+export component StatRow inherits HorizontalLayout {
+    in property <Stat> stat;
+    spacing: Theme.gap;
+    Text { text: root.stat.name; horizontal-stretch: 1; }
+    Text { text: root.stat.value; }
+}

@@ -1,0 +1,13 @@
+// components/probe.slint と同じ中身。エディションだけ違う(1.18)。
+export component Probe inherits Rectangle {
+    in property <bool> compact;
+    out property <length> inner-height: inner.height;
+    width: 100px;
+    height: 100px;
+    inner := Rectangle {
+        background: #9a3b2a;
+        states [
+            small when compact: { height: 20px; }
+        ]
+    }
+}

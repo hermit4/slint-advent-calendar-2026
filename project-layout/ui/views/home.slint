@@ -1,0 +1,20 @@
+import { Theme } from "../theme/theme.slint";
+import { SectionTitle } from "section-title.slint";   // ui/views/ には無い。include-paths から探される
+import { Stat, StatRow } from "../components/stat-row.slint";
+import { Card } from "@widgets";
+
+export component HomeView inherits VerticalLayout {
+    in property <[Stat]> stats;
+    spacing: Theme.gap;
+
+    HorizontalLayout {
+        spacing: Theme.gap;
+        // 画像のパスは、この .slint ファイルのあるディレクトリが基準
+        Image { source: @image-url("../assets/mark.png"); width: 32px; height: 32px; }
+        SectionTitle { text: "ホーム"; }
+    }
+    Card {
+        title: "センサー";
+        for stat in root.stats: StatRow { stat: stat; }
+    }
+}

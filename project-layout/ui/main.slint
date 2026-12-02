@@ -1,0 +1,36 @@
+import { Theme } from "theme/theme.slint";
+import { HomeView } from "views/home.slint";
+import { Stat } from "components/stat-row.slint";
+import { Probe as NewProbe } from "components/probe.slint";
+import { Probe as OldProbe } from "@legacy";
+
+export component AppWindow inherits Window {
+    preferred-width: 320px;
+    preferred-height: 260px;
+    background: Theme.background;
+
+    VerticalLayout {
+        padding: Theme.gap;
+        spacing: Theme.gap;
+        HomeView {
+            stats: [{ name: "温度", value: 21 }, { name: "湿度", value: 48 }];
+        }
+    }
+}
+
+// エディションの違いを調べるためのウィンドウ(tests/edition.rs で使う)。
+// 中身は同じで、片方は 1.19(このプロジェクト)、もう片方は 1.18 のライブラリの部品。
+export component NewProbeWindow inherits Window {
+    width: 200px;
+    height: 100px;
+    out property <length> probe-height: p.inner-height;
+    p := NewProbe { }
+}
+
+export component OldProbeWindow inherits Window {
+    width: 200px;
+    height: 100px;
+    out property <length> probe-height: p.inner-height;
+    p := OldProbe { }
+}
+

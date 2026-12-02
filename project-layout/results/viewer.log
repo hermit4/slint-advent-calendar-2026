@@ -1,0 +1,12 @@
+### slint-viewer --component AppWindow slint-project.json
+(終了コード: 124。124 は 4 秒後に timeout で止めた = 表示できていた、255 はエラー終了)
+### slint-viewer --component AppWindow ui/main.slint
+info: No edition is set, so the language behavior changes up to 1.19 don't apply: review them at https://slint.dev/releases/1.19.1/docs/slint/guide/language/concepts/editions/#behavior-changes, then set the edition to 1.19 in slint-project.json or your build settings
+  |
+error: Cannot find requested import "section-title.slint" in the include search path
+ --> <project>/ui/views/home.slint:2:30
+  |
+2 | import { SectionTitle } from "section-title.slint";   // ui/views/ には無い。include-paths から探される
+(終了コード: 255。124 は 4 秒後に timeout で止めた = 表示できていた、255 はエラー終了)
+### slint-viewer --component AppWindow --project-root . ui/main.slint
+(終了コード: 124。124 は 4 秒後に timeout で止めた = 表示できていた、255 はエラー終了)

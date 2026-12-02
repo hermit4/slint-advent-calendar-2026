@@ -1,4 +1,5 @@
 target/
+target-exp/
 binary-size/results/bin-*
 binary-size/results/logs/
 binary-size/results/shots/

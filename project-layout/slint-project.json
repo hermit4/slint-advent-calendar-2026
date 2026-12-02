@@ -1,0 +1,10 @@
+{
+    // 文字列で書く(数値の 1.19 ではない)
+    "edition": "1.19",
+    "main": "ui/main.slint",
+    "include-paths": ["ui/shared"],
+    "library-paths": {
+        "widgets": "libs/widgets/slint-project.json",
+        "legacy": "libs/legacy/slint-project.json"
+    }
+}
