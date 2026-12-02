@@ -22,7 +22,10 @@ target_link_libraries(cpp_minimal PRIVATE Slint::Slint)
 # プロジェクトファイル(slint-project.json)のあるディレクトリを渡す
 slint_target_sources(cpp_minimal .)
 
-# 以下は 6〜7 章の確認用(スレッドと参照の循環)。最小例だけなら不要
-add_subdirectory(threads)
-add_subdirectory(cycle)
-add_subdirectory(worker)
+# 6〜7 章の確認用(スレッド、参照の循環)。最小例だけなら不要なので、既定では無効
+option(CPP_MINIMAL_EXTRAS "確認用のサンプル(threads、cycle、worker)もビルドする" OFF)
+if (CPP_MINIMAL_EXTRAS)
+  add_subdirectory(threads)
+  add_subdirectory(cycle)
+  add_subdirectory(worker)
+endif()

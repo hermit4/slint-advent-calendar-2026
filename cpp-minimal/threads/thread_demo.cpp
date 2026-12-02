@@ -4,6 +4,7 @@
 //   update-check      : ワーカーから invoke_from_event_loop + lock() で UI を更新し、UI スレッドで実行されたことと、更新後の値を確かめる
 //   blocking-readback : ワーカーから blocking_invoke_from_event_loop で UI の値を読み、書き、読み戻す
 //   join-safe         : ワーカーが終わってから、イベントループの外で join する(デッドロックしない構成)
+//   close-early-default / close-early-rununtilquit : ワーカーが blocking_invoke_from_event_loop を呼ぶ前にウィンドウを閉じる(既定のモードと RunUntilQuit)
 //   join-deadlock     : UI スレッドが join で待っている間に、ワーカーが blocking_invoke_from_event_loop を呼ぶ(デッドロックする構成)
 #include "main.h"
 
@@ -100,6 +101,26 @@ int main(int argc, char **argv)
         slint::run_event_loop(); // イベントループが回っている間は、UI スレッドは join で待たない
         worker.join();           // イベントループの外で join する。ワーカーは終わる直前
         std::printf("cpp mode=join-safe イベントループの外で join して正常に終了(counter=%d)\n", v.load());
+        return 0;
+    }
+    if (mode == "close-early-default" || mode == "close-early-rununtilquit") {
+        const bool until_quit = (mode == "close-early-rununtilquit");
+        std::atomic<int> v { -1 };
+        worker = std::thread([weak, &v] {
+            std::this_thread::sleep_for(600ms); // ウィンドウが閉じられたあとに、UI スレッドでの処理を頼む
+            v = slint::blocking_invoke_from_event_loop([weak] {
+                if (auto h = weak.lock()) return (*h)->get_counter();
+                return -1;
+            });
+            slint::invoke_from_event_loop([] { slint::quit_event_loop(); });
+        });
+        trigger.start(slint::TimerMode::SingleShot, 200ms, [&] { ui->hide(); }); // 利用者が先にウィンドウを閉じた状態
+        watchdog(3s, "cpp mode=close-early 3 秒たっても終わらなかった(イベントループが終わり、ワーカーが待ち続けた)");
+        slint::run_event_loop(until_quit ? slint::EventLoopMode::RunUntilQuit : slint::EventLoopMode::QuitOnLastWindowClosed);
+        std::printf("cpp mode=%s イベントループが終了(ワーカーの結果 v=%d)。ワーカーの完了を待つ\n", mode.c_str(), v.load());
+        std::fflush(stdout);
+        worker.join();
+        std::printf("cpp mode=%s join まで正常に終了(v=%d)\n", mode.c_str(), v.load());
         return 0;
     }
     if (mode == "join-deadlock") {

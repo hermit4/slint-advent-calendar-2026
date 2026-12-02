@@ -1,6 +1,6 @@
 # cpp-minimal
 
-Slint 1.19.1 を C++(CMake)から使う、小さな例です。`ui/main.slint` に、プロパティ、コールバック、Global、Model を 1 つずつ置き、`src/main.cpp` から使います。`threads/` は、ワーカースレッドから UI を更新する確認用です。
+Slint 1.19.1 を C++(CMake)から使う、小さな例です。`ui/main.slint` に、プロパティ、コールバック、Global、Model を 1 つずつ置き、`src/main.cpp` から使います。`threads/`、`cycle/`、`worker/` は、スレッドと参照の確認用で、`-DCPP_MINIMAL_EXTRAS=ON` を付けたときだけビルドされます(既定は OFF。最小例は 5 ファイル `CMakeLists.txt`、`slint-project.json`、`ui/main.slint`、`src/main.cpp` だけで動きます)。
 
 測定値は、この PC(x86_64 Linux、CMake 3.28.3、g++ 13.3.0、Ninja)と Xvfb での値で、実機の性能を示すものではありません。
 
@@ -19,10 +19,10 @@ cmake --build build-prebuilt
 | `scripts/build-fetch.sh` | FetchContent でビルドし、所要時間を記録(ネットワークが要る) | `results/build-fetch.log` |
 | `scripts/build-prebuilt.sh` | ビルド済みバイナリを取得してビルドし、所要時間を記録(ネットワークが要る) | `results/build-prebuilt.log` |
 | `scripts/find-package-check.sh` | `find_package(Slint …)` の書き方(`1.19`、`1.19.1 EXACT` など)で、ビルド済みバイナリが見つかるか(`PREFIX` が要る) | `results/find-package.log` |
-| `scripts/build-no-rust.sh` | rustc、cargo が PATH に無い環境(`env -i`、HOME を空にする)で、ビルド済みバイナリを使ってビルドし、実行する。ビルドと実行を別に記録(ネットワークが要る) | `results/build-no-rust.log` |
+| `scripts/build-no-rust.sh` | PATH と HOME を絞った環境(同じ PC。Rust が入っていない PC ではない)で、rustc、cargo が PATH から検出されない状態にし、新しい一時ディレクトリで、ビルド済みバイナリを使ってビルドし、実行する。段階ごとに成否を記録し、失敗したら終了コード 1(ネットワークが要る) | `results/build-no-rust.log` |
 | `scripts/compare-headers.sh` | FetchContent 版とビルド済みバイナリ版の生成物(`main.h`、`slint_generated_main_1.cpp`)の比較 | `results/compare-headers.log` |
 | `scripts/variants.sh` | `slint_target_sources` の渡し方、`NAMESPACE`、`COMPILATION_UNITS` で何が生成されるか(`PREFIX` が要る) | `results/variants.log` |
-| `scripts/threads.sh` | スレッド(Timer の最大の間隔、ワーカーからの更新の読み戻し、`blocking_invoke_from_event_loop`、`join` とデッドロック)と、強い参照の循環の確認(`PREFIX` が要る。Xvfb) | `results/threads.log` |
+| `scripts/threads.sh` | スレッド(Timer の最大の間隔、ワーカーからの更新の読み戻し、`blocking_invoke_from_event_loop`、`join` とデッドロック、ウィンドウを先に閉じる経路)と、強い参照の循環の確認(`PREFIX` が要る。Xvfb) | `results/threads.log` |
 
 `images/cpp-minimal.png` は、Xvfb 上で起動し、ボタンを 2 回クリックしたあと(Counter が 42 から 44)の画面です。ログの `libEGL warning`(Xvfb が DRI3 に対応していない旨)は、`threads.sh` で取り除いています。
 

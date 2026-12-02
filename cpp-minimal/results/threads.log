@@ -1,16 +1,16 @@
-# 2026-12-02T09:17Z Slint 1.19.1(ビルド済みバイナリ)、Xvfb、リリースビルド、ウォームアップ 1 秒、測定 2 秒
-cpp mode=idle gap_max_ms=10.3 gap_n=198
+# 2026-12-02T15:47Z Slint 1.19.1(ビルド済みバイナリ)、Xvfb、リリースビルド、ウォームアップ 1 秒、測定 2 秒
+cpp mode=idle gap_max_ms=10.2 gap_n=199
 cpp mode=idle gap_max_ms=10.3 gap_n=199
-cpp mode=idle gap_max_ms=10.3 gap_n=199
-cpp mode=ui-block gap_max_ms=1008.3 gap_n=99
+cpp mode=idle gap_max_ms=10.2 gap_n=199
+cpp mode=ui-block gap_max_ms=1009.5 gap_n=99
 cpp mode=ui-block gap_max_ms=1009.0 gap_n=99
-cpp mode=ui-block gap_max_ms=1009.2 gap_n=99
-cpp mode=worker gap_max_ms=10.4 gap_n=198
-cpp mode=worker gap_max_ms=10.3 gap_n=199
+cpp mode=ui-block gap_max_ms=1009.4 gap_n=99
 cpp mode=worker gap_max_ms=10.4 gap_n=199
-cpp mode=worker-blocking gap_max_ms=10.4 gap_n=198 blocking_invoke の戻り値(counter)=42
-cpp mode=worker-blocking gap_max_ms=10.4 gap_n=198 blocking_invoke の戻り値(counter)=42
-cpp mode=worker-blocking gap_max_ms=10.3 gap_n=198 blocking_invoke の戻り値(counter)=42
+cpp mode=worker gap_max_ms=10.2 gap_n=199
+cpp mode=worker gap_max_ms=10.2 gap_n=199
+cpp mode=worker-blocking gap_max_ms=10.1 gap_n=199 blocking_invoke の戻り値(counter)=42
+cpp mode=worker-blocking gap_max_ms=10.4 gap_n=199 blocking_invoke の戻り値(counter)=42
+cpp mode=worker-blocking gap_max_ms=11.0 gap_n=198 blocking_invoke の戻り値(counter)=42
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
@@ -23,9 +23,21 @@ cpp mode=blocking-readback 読んだ値=7(期待 7) 書いた後に読んだ値=
 cpp mode=join-safe イベントループの外で join して正常に終了(counter=42)
 cpp mode=join-safe イベントループの外で join して正常に終了(counter=42)
 cpp mode=join-safe イベントループの外で join して正常に終了(counter=42)
+cpp mode=close-early-default イベントループが終了(ワーカーの結果 v=-1)。ワーカーの完了を待つ
+cpp mode=close-early 3 秒たっても終わらなかった(イベントループが終わり、ワーカーが待ち続けた)
+cpp mode=close-early-default イベントループが終了(ワーカーの結果 v=-1)。ワーカーの完了を待つ
+cpp mode=close-early 3 秒たっても終わらなかった(イベントループが終わり、ワーカーが待ち続けた)
+cpp mode=close-early-default イベントループが終了(ワーカーの結果 v=-1)。ワーカーの完了を待つ
+cpp mode=close-early 3 秒たっても終わらなかった(イベントループが終わり、ワーカーが待ち続けた)
+cpp mode=close-early-rununtilquit イベントループが終了(ワーカーの結果 v=42)。ワーカーの完了を待つ
+cpp mode=close-early-rununtilquit join まで正常に終了(v=42)
+cpp mode=close-early-rununtilquit イベントループが終了(ワーカーの結果 v=42)。ワーカーの完了を待つ
+cpp mode=close-early-rununtilquit join まで正常に終了(v=42)
+cpp mode=close-early-rununtilquit イベントループが終了(ワーカーの結果 v=42)。ワーカーの完了を待つ
+cpp mode=close-early-rununtilquit join まで正常に終了(v=42)
 cpp mode=join-deadlock UI スレッドが join で待っている間に、ワーカーが blocking_invoke_from_event_loop を呼ぶと、2 秒たっても終わらなかった(デッドロック)
 cpp mode=join-deadlock UI スレッドが join で待っている間に、ワーカーが blocking_invoke_from_event_loop を呼ぶと、2 秒たっても終わらなかった(デッドロック)
 cpp mode=join-deadlock UI スレッドが join で待っている間に、ワーカーが blocking_invoke_from_event_loop を呼ぶと、2 秒たっても終わらなかった(デッドロック)
 cpp cycle=strong 強い参照を手放した後に、コンポーネントが残っているか: 残っている(解放されていない)
 cpp cycle=weak 強い参照を手放した後に、コンポーネントが残っているか: 解放された
-cpp worker_example ワーカーが読んだ値=100(期待 100) UI の値=100
+cpp worker_example ワーカーが読んだ値=7(期待 7) UI の値=100(期待 100)
