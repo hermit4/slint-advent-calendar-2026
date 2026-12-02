@@ -1,0 +1,12 @@
+error[E0277]: `Cell<u32>` cannot be shared between threads safely
+   --> examples/bad.rs:5:24
+    = note: if you want to do aliasing and mutation between multiple threads, use `std::sync::RwLock` or `std::sync::atomic::AtomicU32` instead
+   --> <work>/target/debug/build/threading-2b5c15ea12b6006c/out/main.rs:81:135
+    = note: required for `VRc<ItemTreeVTable, InnerAppWindow>` to implement `Send`
+   --> <work>/target/debug/build/threading-2b5c15ea12b6006c/out/main.rs:476:17
+   --> examples/bad.rs:5:24
+   --> /home/hermit4/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/functions.rs:128:8
+128 |     F: Send + 'static,
+    = note: the full name for the type has been written to '<work>/target/debug/examples/bad-b30b9100db5d073e.long-type-1136516719145117460.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+error[E0277]: `UnsafeCell<i32>` cannot be shared between threads safely

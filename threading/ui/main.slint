@@ -1,0 +1,24 @@
+// スレッドと非同期の動きを確かめるための、小さなウィンドウ。
+export component AppWindow inherits Window {
+    preferred-width: 240px;
+    preferred-height: 120px;
+
+    // ワーカーから更新される値
+    in property <int> counter;
+    in property <string> status: "待機中";
+    // 一覧(Model)は UI スレッドの中だけで触る
+    in property <[int]> readings;
+    // 重い処理をコールバックの中でやると固まる(確かめ用)
+    callback heavy();
+
+    // changed ハンドラ(1.19 の変更の確認用)
+    out property <int> seen-counter;
+    changed counter => { root.seen-counter = root.counter; }
+
+    VerticalLayout {
+        padding: 12px;
+        Text { text: "counter: " + root.counter; }
+        Text { text: root.status; }
+        Text { text: "readings: " + root.readings.length; }
+    }
+}

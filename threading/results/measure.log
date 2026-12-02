@@ -1,0 +1,45 @@
+# 日時: 2026-12-02T06:27Z  Slint 1.19.1  rustc 1.96.0 (ac68faa20 2026-05-25)  Linux 6.8.0-149-generic x86_64
+# nproc=22
+=== e1_baseline
+e1_baseline: 回数=148 最大の間隔=10ms
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+=== e1_blocking
+e1_blocking: 回数=49 最大の間隔=1006ms
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+=== e1_worker
+e1_worker: 回数=148 最大の間隔=10ms 状態=完了
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+=== e2_update_model
+e2: ワーカーでの upgrade() は None=true、クロージャが UI スレッドで動いた=[true, true, true, true, true]、行数=5
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+=== e3_flood_invoke
+e3_flood_invoke(N=100000): 送信に 18ms、最後の値を送ってから UI が反映するまで 180ms、UI での反映 100000 回、Timer の最大の間隔 10ms(回数 19)、最終値 99999
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+=== e3_latest_only
+e3_latest_only(N=100000): 書き込みに 1ms、最後の値を書いてから UI が反映するまで 14ms、UI での反映 1 回、Timer の最大の間隔 10ms(回数 1)、最終値 99999
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+=== e4_async
+e4_async: 回数=147 最大の間隔=10ms 状態=完了
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+=== e4_no_compat
+thread 'async_without_compat' (1587081) panicked at tests/e4_no_compat.rs:10:9:
+e4_no_compat: パニックした: there is no reactor running, must be called from the context of a Tokio 1.x runtime
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+=== e5_lifetime
+e5: drop 後の upgrade_in_event_loop: 登録の結果=Ok(())、クロージャが呼ばれた=false
+e5: イベントループ終了後の invoke_from_event_loop: Ok(())
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+=== e6_changed
+e6: 設定の直後の seen-counter=0、次の反復での seen-counter=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+=== e3_flood_invoke (N=1000000)
+e3_flood_invoke(N=1000000): 送信に 181ms、最後の値を送ってから UI が反映するまで 1758ms、UI での反映 1000000 回、Timer の最大の間隔 10ms(回数 193)、最終値 999999
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+=== e3_latest_only (N=1000000)
+e3_latest_only(N=1000000): 書き込みに 6ms、最後の値を書いてから UI が反映するまで 9ms、UI での反映 1 回、Timer の最大の間隔 10ms(回数 1)、最終値 999999
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+=== example lifetime_winit (Xvfb)
+lifetime_winit: drop 後の upgrade_in_event_loop: 登録の結果=Ok(())、クロージャが呼ばれた=false
+lifetime_winit: イベントループ終了後の invoke_from_event_loop: Ok(())
+lifetime_winit: 終了直後に、クロージャが呼ばれたか=false
+lifetime_winit: イベントループをもう一度回した後に、クロージャが呼ばれたか=true

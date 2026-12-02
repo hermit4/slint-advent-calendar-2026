@@ -1,0 +1,19 @@
+[package]
+name = "threading"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+slint = "=1.19.1"
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[dev-dependencies]
+# 表示なしで Slint のイベントループを動かすためのテスト用バックエンド(i- で始まる内部向けのクレート)
+i-slint-backend-testing = "=1.19.1"
+# 非同期の確認用(async の章)
+tokio = { version = "1", features = ["time", "rt-multi-thread"] }
+async-compat = "0.2"
