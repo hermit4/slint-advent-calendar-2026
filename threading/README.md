@@ -29,3 +29,5 @@ scripts/compile-fail.sh                                 # 別スレッドで UI 
 | `scripts/changed-compare.sh` | `changed` ハンドラのタイミングを Slint 1.18.0 と 1.19.1 で比較(`examples/changed_winit.rs`) | `results/changed.log` |
 
 `examples/flood_winit.rs` は最初の確認用で、`bench_winit` の `invoke` / `latest` に置き換えました(クロージャの中身が違うため、値は一致しません)。測定値は、この PC と Xvfb での値で、実機の性能を示すものではありません。測定に使ったレンダラーの名前は確認していません。
+
+`changed.log` の読み方: `spawn_local: 設定の直後=1` の 1 は、直前に設定した値(1)の結果で、新しい値(2)は未反映を意味します。50 ms 後の Timer で 2 になります。
