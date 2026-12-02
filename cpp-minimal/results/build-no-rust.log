@@ -1,9 +1,9 @@
-# 2026-12-02T15:47Z Linux 6.8.0-149-generic x86_64(コンテナは使わず、PATH と HOME を絞った同じ PC の環境)
+# 2026-12-02T15:52Z Linux 6.8.0-149-generic x86_64(コンテナは使わず、PATH と HOME を絞った同じ PC の環境)
 == 環境の確認
 PATH から検出されるか: rustc: 検出されない  cargo: 検出されない  rustup: 検出されない
 HOME の下に .cargo があるか(HOME は空): ない
 cmake: cmake version 3.28.3  g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-ソース: 最小例の 5 ファイルだけを新しいディレクトリに写した(./CMakeLists.txt ./slint-project.json ./src/main.cpp ./ui/main.slint )
+ソース: 最小例の 4 ファイルだけを新しいディレクトリに写した(./CMakeLists.txt ./slint-project.json ./src/main.cpp ./ui/main.slint )
 == 取得と展開
 取得と展開: 成功
 == configure(find_package(Slint 1.19.1 EXACT) で見つかるか)

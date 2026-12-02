@@ -1,6 +1,6 @@
 # cpp-minimal
 
-Slint 1.19.1 を C++(CMake)から使う、小さな例です。`ui/main.slint` に、プロパティ、コールバック、Global、Model を 1 つずつ置き、`src/main.cpp` から使います。`threads/`、`cycle/`、`worker/` は、スレッドと参照の確認用で、`-DCPP_MINIMAL_EXTRAS=ON` を付けたときだけビルドされます(既定は OFF。最小例は 5 ファイル `CMakeLists.txt`、`slint-project.json`、`ui/main.slint`、`src/main.cpp` だけで動きます)。
+Slint 1.19.1 を C++(CMake)から使う、小さな例です。`ui/main.slint` に、プロパティ、コールバック、Global、Model を 1 つずつ置き、`src/main.cpp` から使います。`threads/`、`cycle/`、`worker/` は、スレッドと参照の確認用で、`-DCPP_MINIMAL_EXTRAS=ON` を付けたときだけビルドされます(既定は OFF。最小例は 4 ファイル `CMakeLists.txt`、`slint-project.json`、`ui/main.slint`、`src/main.cpp` だけで動きます)。
 
 測定値は、この PC(x86_64 Linux、CMake 3.28.3、g++ 13.3.0、Ninja)と Xvfb での値で、実機の性能を示すものではありません。
 

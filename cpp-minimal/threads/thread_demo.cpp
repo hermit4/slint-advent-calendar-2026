@@ -117,7 +117,7 @@ int main(int argc, char **argv)
         trigger.start(slint::TimerMode::SingleShot, 200ms, [&] { ui->hide(); }); // 利用者が先にウィンドウを閉じた状態
         watchdog(3s, "cpp mode=close-early 3 秒たっても終わらなかった(イベントループが終わり、ワーカーが待ち続けた)");
         slint::run_event_loop(until_quit ? slint::EventLoopMode::RunUntilQuit : slint::EventLoopMode::QuitOnLastWindowClosed);
-        std::printf("cpp mode=%s イベントループが終了(ワーカーの結果 v=%d)。ワーカーの完了を待つ\n", mode.c_str(), v.load());
+        std::printf("cpp mode=%s イベントループが終了(ワーカーの結果 v=%d、-1 は未取得)。ワーカーの完了を待つ\n", mode.c_str(), v.load());
         std::fflush(stdout);
         worker.join();
         std::printf("cpp mode=%s join まで正常に終了(v=%d)\n", mode.c_str(), v.load());

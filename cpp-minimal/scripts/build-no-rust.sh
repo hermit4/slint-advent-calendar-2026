@@ -1,7 +1,7 @@
 #!/bin/bash
 # PATH と HOME を絞った環境(PATH=/usr/bin:/bin、HOME は空の一時ディレクトリ)で、ビルド済みバイナリを使ってビルドし、別に実行する。
 # これは「Rust がインストールされていない PC」ではなく、同じ PC で rustc、cargo、rustup が PATH から見つからない状態にした検証である。
-# ソースは、最小例の 5 ファイルだけを新しい一時ディレクトリに写して使い、ビルドディレクトリも新しく作る(既存の成果物や CMakeCache.txt の影響を受けない)。
+# ソースは、最小例の 4 ファイルだけを新しい一時ディレクトリに写して使い、ビルドディレクトリも新しく作る(既存の成果物や CMakeCache.txt の影響を受けない)。
 # どれかの段階が失敗したら、その時点で「失敗」と記録して、終了コード 1 で止める(成功とは扱わない)。ネットワークが要る。記録: results/build-no-rust.log
 # 環境変数: SLINT_URL でビルド済みバイナリの取得先を変えられる(失敗時の動作の確認用)。
 set -u -o pipefail
@@ -22,7 +22,7 @@ main() {
   echo "HOME の下に .cargo があるか(HOME は空): $(CLEAN bash -c 'ls -d "$HOME/.cargo" 2>/dev/null || echo ない')"
   echo "cmake: $(CLEAN cmake --version | head -1)  g++: $(CLEAN g++ --version | head -1)"
   cp CMakeLists.txt slint-project.json "$SRC"/; cp ui/main.slint "$SRC/ui/"; cp src/main.cpp "$SRC/src/"
-  echo "ソース: 最小例の 5 ファイルだけを新しいディレクトリに写した($(cd "$SRC" && find . -type f | sort | tr '\n' ' '))"
+  echo "ソース: 最小例の 4 ファイルだけを新しいディレクトリに写した($(cd "$SRC" && find . -type f | sort | tr '\n' ' '))"
   echo "== 取得と展開"
   CLEAN curl -fsSL -o "$T/slint-cpp.tar.gz" "$URL" || FAIL "取得"
   mkdir -p "$T/ex" && tar xzf "$T/slint-cpp.tar.gz" -C "$T/ex" || FAIL "展開"
