@@ -7,13 +7,16 @@
 | `slint-project.json` | `edition`、`main`、`include-paths`、`library-paths`。`build.rs` が `slint_build::compile(".")` で読む |
 | `ui/main.slint` | 入口。`AppWindow` のほか、エディションの違いを調べるための `NewProbeWindow`・`OldProbeWindow` を export |
 | `ui/views/`、`ui/components/`、`ui/theme/` | 画面、部品(構造体も export)、色と余白の Global |
-| `ui/shared/` | `include-paths` に入れたディレクトリ(`views/home.slint` から `"section-title.slint"` で import) |
+| `ui/shared/` | `include-paths` の動きを見せるためのディレクトリ(`views/home.slint` から `"section-title.slint"` で import)。**機能の説明用で、おすすめのフォルダ構成ではありません** |
 | `ui/assets/` | 画像(`@image-url` は import 元の `.slint` ファイルが基準) |
 | `libs/widgets/` | 自分のプロジェクトファイル(edition 1.19)を持つライブラリ。`widgets.slint` が export した `Card` だけが `@widgets` から見える(`helper.slint` は export していない) |
-| `libs/legacy/` | edition 1.18 のライブラリ。`ui/components/probe.slint` と同じ中身で、エディションだけが違う |
+| `libs/legacy/` | エディションの違いを確かめるための edition 1.18 のライブラリ(検証用)。`ui/components/probe.slint` と同じ中身で、エディションだけが違う |
 | `tests/edition.rs` | 同じ中身の部品が、エディション 1.19 と 1.18 で違う値になることを、表示なしで確かめる |
 | `scripts/experiments.sh` | コピーを作って設定を壊し、エラーの出方を `results/experiments.log` に記録する(元のファイルは変更しない) |
 | `scripts/viewer-check.sh` | `slint-viewer` でプロジェクトファイルの設定が効くかを確かめ、`results/viewer.log` と `images/viewer.png` を作る |
+
+## このサンプルの位置づけ
+小さなサンプルで、`slint-project.json` の各設定(`edition`、`main`、`include-paths`、`library-paths`)を一通り動かして確かめるためのものです。`ui/shared/` や `libs/legacy/` は、その機能を試すために置いています。実際のアプリのフォルダ構成の見本としてではなく、機能の検証用の構成として読んでください。Cargo のワークスペースや、Rust 側の UI との接続は入れていません。
 
 ## 使い方
 ```sh
