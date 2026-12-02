@@ -1,0 +1,9 @@
+# 2026-12-02T08:35Z cmake version 3.28.3 g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 1.11.1
+download: 2 秒, 23328307 バイト
+-- Configuring done (0.2s)
+configure: 0 秒
+[3/4] Building CXX object CMakeFiles/cpp_minimal.dir/slint_generated_main_1.cpp.o
+[4/4] Linking CXX executable cpp_minimal
+build: 3 秒
+実行ファイルのサイズ: 231496 バイト
+Rust(rustc)を使ったか: ビルドの中で cargo は呼ばれない(プレビルドのため。ログで確認: 0 件)

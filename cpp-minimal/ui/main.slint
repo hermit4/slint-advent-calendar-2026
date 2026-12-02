@@ -1,0 +1,25 @@
+// C++ から使うための、小さなウィンドウ。プロパティ、コールバック、Global、Model を 1 つずつ持つ。
+import { Button, VerticalBox } from "std-widgets.slint";
+
+export struct Reading { name: string, value: int }
+
+// C++ 側から値を設定する Global(エクスポートすると C++ から使える)
+export global Status {
+    in-out property <string> message: "待機中";
+}
+
+export component AppWindow inherits Window {
+    in-out property <int> counter: 42;
+    in property <[Reading]> readings;
+    callback request-increase-value();
+
+    VerticalBox {
+        Text { text: "Counter: \{root.counter}"; }
+        Text { text: Status.message; }
+        Text { text: "readings: \{root.readings.length}"; }
+        Button {
+            text: "Increase value";
+            clicked => { root.request-increase-value(); }
+        }
+    }
+}
