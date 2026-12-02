@@ -22,10 +22,11 @@ cargo build --locked
 cargo test --locked                  # ディスプレイが無くても通る
 cargo run --locked
 scripts/experiments.sh               # 14 通りの壊し方(約 2 分。target-exp/ を作る)
+FONT=/path/to/Some.ttf scripts/experiments.sh   # フォントの import の実験 3 通りを加える(フォントはリポジトリに入れない)
 scripts/viewer-check.sh /path/to/slint-viewer   # Xvfb と xdotool 相当のツール(import)が要る
 ```
 
 `i-slint-backend-testing` は Slint のテスト用の内部向けクレート(名前が `i-` で始まる)で、API の互換性が保証されているかは確かめていません。
 
 ## 結果の読み方
-`results/experiments.log` の各実験(E0〜E13)の意味は、スクリプトの `try` の説明のとおりです。確かめたのは Slint 1.19.1、x86_64 の PC(Ubuntu 24.04、rustc 1.96.0)だけです。
+`results/experiments.log` の各実験(E0〜E16。E14〜E16 は `FONT` を指定したときだけ)の意味は、スクリプトの `try` の説明のとおりです。確かめたのは Slint 1.19.1、x86_64 の PC(Ubuntu 24.04、rustc 1.96.0)だけです。

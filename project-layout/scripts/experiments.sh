@@ -1,7 +1,8 @@
 #!/bin/bash
 # slint-project.json まわりの挙動を、コピーを作って壊しながら確かめる。
 # 元のファイルは変更しない。結果は results/experiments.log に残す。
-# 使い方: scripts/experiments.sh [slint-viewer のパス]   (viewer は省略可。無ければ cargo のビルドだけで確かめる)
+# 使い方: scripts/experiments.sh
+#   FONT=/path/to/Some.ttf scripts/experiments.sh   (フォントの import の実験 E14〜E16 も行う。フォントはリポジトリに入れず、実験用のコピーにだけ置く)
 set -u
 cd "$(dirname "$0")/.."
 ROOT=$PWD
@@ -39,5 +40,12 @@ try "E10 library-paths の widgets を消す" "sed -i '/\"widgets\":/d' slint-pr
 try "E11 同名ファイルを ui/views/ にも置く。中身は SectionTitle を export しない(相対のほうが選ばれるなら、ビルドが失敗する)" "printf 'export component Other inherits Text { }\n' > ui/views/section-title.slint"
 try "E12 画像のパスを main.slint の基準だと思って書く(ui/assets/ ではなく assets/)" "sed -i 's#\"../assets/mark.png\"#\"assets/mark.png\"#' ui/views/home.slint"
 try "E13 存在しないフォントを相対パスで import(エラーに出るパスが基準を示す)" "sed -i '1i import \"../assets/NoSuch.ttf\";' ui/views/home.slint"
+if [ -n "${FONT:-}" ]; then
+    try "E14 フォントを ui/views/ から相対パスで import(../assets/Font.ttf)" "cp \"$FONT\" ui/assets/Font.ttf && sed -i '1i import \"../assets/Font.ttf\";' ui/views/home.slint"
+    try "E15 同じフォントを assets/Font.ttf として ui/views/ から import(ui/views/assets/ は無い)" "cp \"$FONT\" ui/assets/Font.ttf && sed -i '1i import \"assets/Font.ttf\";' ui/views/home.slint"
+    try "E16 同じフォントを assets/Font.ttf として ui/main.slint から import(ui/assets/ がある)" "cp \"$FONT\" ui/assets/Font.ttf && sed -i '1i import \"assets/Font.ttf\";' ui/main.slint"
+else
+    say "(FONT が未指定のため、フォントの実験 E14〜E16 は行っていない)"
+fi
 say "=== 終了"
 rm -rf "$WORK"

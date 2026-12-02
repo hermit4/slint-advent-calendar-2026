@@ -5,7 +5,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
   --- stderr
   error: 'edition' is missing: add "edition": "1.19"
   --> <work>/slint-project.json
-  thread 'main' (1368184) panicked at build.rs:4:31:
+  thread 'main' (1423171) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["'edition' is missing: add \"edition\": \"1.19\""])
 (cargo build の終了コード: 101)
 === E2 edition を数値で書く
@@ -16,7 +16,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
     |
   3 |     "edition": 1.19,
     |                   ^
-  thread 'main' (1368279) panicked at build.rs:4:31:
+  thread 'main' (1423255) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["invalid type: floating point `1.19`, expected a Slint edition string, such as \"1.19\""])
 (cargo build の終了コード: 101)
 === E3 edition を 1.17(最古の 1.18 より古い)に
@@ -24,7 +24,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
   --- stderr
   error: 'edition' is 1.17, older than 1.18, the first edition
   --> <work>/slint-project.json
-  thread 'main' (1368361) panicked at build.rs:4:31:
+  thread 'main' (1423349) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["'edition' is 1.17, older than 1.18, the first edition"])
 (cargo build の終了コード: 101)
 === E4 edition を 1.20(使っている Slint より新しい)に
@@ -32,7 +32,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
   --- stderr
   error: 'edition' is 1.20, newer than Slint 1.19: upgrade Slint, or set "edition": "1.19"
   --> <work>/slint-project.json
-  thread 'main' (1368451) panicked at build.rs:4:31:
+  thread 'main' (1423446) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["'edition' is 1.20, newer than Slint 1.19: upgrade Slint, or set \"edition\": \"1.19\""])
 (cargo build の終了コード: 101)
 === E5 main を消す
@@ -40,7 +40,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
   --- stderr
   error: Project file has no 'main' to compile
   --> <work>/slint-project.json
-  thread 'main' (1368547) panicked at build.rs:4:31:
+  thread 'main' (1423546) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["Project file has no 'main' to compile"])
 (cargo build の終了コード: 101)
 === E6 build.rs で compile("ui/main.slint")(プロジェクトファイルを渡さない)
@@ -67,7 +67,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
     |
   2 | import { SectionTitle } from "section-title.slint";   // ui/views/ には無い。include-paths から探される
     |                              ^^^^^^^^^^^^^^^^^^^^^
-  thread 'main' (1368709) panicked at build.rs:4:31:
+  thread 'main' (1423712) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:2: Cannot find requested import \"section-title.slint\" in the include search path"])
 (cargo build の終了コード: 101)
 === E8 @widgets/card.slint を import(ライブラリの main に無いファイルを指定)
@@ -78,7 +78,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
     |
   4 | import { Card } from "@widgets/card.slint";
     |                      ^^^^^^^^^^^^^^^^^^^^^
-  thread 'main' (1368804) panicked at build.rs:4:31:
+  thread 'main' (1423801) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:4: Use what \"@widgets\" exports instead: \"@widgets/card.slint\" is private to a library with a project file"])
 (cargo build の終了コード: 101)
 === E9 @widgets の main が export していないものを import
@@ -89,7 +89,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
     |
   4 | import { Card, Helper } from "@widgets";
     |                              ^^^^^^^^^^
-  thread 'main' (1368895) panicked at build.rs:4:31:
+  thread 'main' (1423873) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:4: No exported type called 'Helper' found in \"@widgets\""])
 (cargo build の終了コード: 101)
 === E10 library-paths の widgets を消す
@@ -100,7 +100,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
     |
   4 | import { Card } from "@widgets";
     |                      ^^^^^^^^^^
-  thread 'main' (1368984) panicked at build.rs:4:31:
+  thread 'main' (1423953) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:4: Cannot find requested import \"@widgets\" in the library search path"])
 (cargo build の終了コード: 101)
 === E11 同名ファイルを ui/views/ にも置く。中身は SectionTitle を export しない(相対のほうが選ばれるなら、ビルドが失敗する)
@@ -111,7 +111,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
     |
   2 | import { SectionTitle } from "section-title.slint";   // ui/views/ には無い。include-paths から探される
     |                              ^^^^^^^^^^^^^^^^^^^^^
-  thread 'main' (1369072) panicked at build.rs:4:31:
+  thread 'main' (1424134) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:2: No exported type called 'SectionTitle' found in \"section-title.slint\""])
 (cargo build の終了コード: 101)
 === E12 画像のパスを main.slint の基準だと思って書く(ui/assets/ ではなく assets/)
@@ -122,7 +122,7 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
      |
   13 |         Image { source: @image-url("assets/mark.png"); width: 32px; height: 32px; }
      |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  thread 'main' (1369239) panicked at build.rs:4:31:
+  thread 'main' (1424223) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:13: Cannot find image file <work>/ui/views/assets/mark.png"])
 (cargo build の終了コード: 101)
 === E13 存在しないフォントを相対パスで import(エラーに出るパスが基準を示す)
@@ -133,7 +133,22 @@ error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
     |
   1 | import "../assets/NoSuch.ttf";
     |        ^^^^^^^^^^^^^^^^^^^^^^
-  thread 'main' (1369332) panicked at build.rs:4:31:
+  thread 'main' (1424310) panicked at build.rs:4:31:
   Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:1: File \"../assets/NoSuch.ttf\" not found"])
 (cargo build の終了コード: 101)
+=== E14 フォントを ui/views/ から相対パスで import(../assets/Font.ttf)
+(cargo build の終了コード: 0)
+=== E15 同じフォントを assets/Font.ttf として ui/views/ から import(ui/views/assets/ は無い)
+error: failed to run custom build command for `project-layout v0.1.0 (<work>)`
+  --- stderr
+  error: File "assets/Font.ttf" not found
+   --> <work>/ui/views/home.slint:1:8
+    |
+  1 | import "assets/Font.ttf";
+    |        ^^^^^^^^^^^^^^^^^
+  thread 'main' (1424620) panicked at build.rs:4:31:
+  Slint のビルドに失敗: CompileError(["<work>/ui/views/home.slint:1: File \"assets/Font.ttf\" not found"])
+(cargo build の終了コード: 101)
+=== E16 同じフォントを assets/Font.ttf として ui/main.slint から import(ui/assets/ がある)
+(cargo build の終了コード: 0)
 === 終了
