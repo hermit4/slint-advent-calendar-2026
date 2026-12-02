@@ -1,0 +1,6 @@
+slint=1.18.0 run=1 changed_winit: invoke: 設定の直後=0、次のクロージャ=0 changed_winit: spawn_local: 設定の直後=1、50ms 後の Timer=2 
+slint=1.18.0 run=2 changed_winit: invoke: 設定の直後=0、次のクロージャ=0 changed_winit: spawn_local: 設定の直後=1、50ms 後の Timer=2 
+slint=1.18.0 run=3 changed_winit: invoke: 設定の直後=0、次のクロージャ=0 changed_winit: spawn_local: 設定の直後=1、50ms 後の Timer=2 
+slint=1.19.1 run=1 changed_winit: invoke: 設定の直後=0、次のクロージャ=1 changed_winit: spawn_local: 設定の直後=1、50ms 後の Timer=2 
+slint=1.19.1 run=2 changed_winit: invoke: 設定の直後=0、次のクロージャ=1 changed_winit: spawn_local: 設定の直後=1、50ms 後の Timer=2 
+slint=1.19.1 run=3 changed_winit: invoke: 設定の直後=0、次のクロージャ=1 changed_winit: spawn_local: 設定の直後=1、50ms 後の Timer=2 

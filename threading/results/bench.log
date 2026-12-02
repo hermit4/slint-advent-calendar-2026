@@ -1,0 +1,90 @@
+# 日時: 2026-12-02T08:04Z  Slint 1.19.1  rustc 1.96.0 (ac68faa20 2026-05-25)  Linux 6.8.0-149-generic x86_64  nproc=22
+# CPU: Intel(R) Core(TM) Ultra 7 155H
+# Xvfb(バージョンは取得できなかった)  リリースビルド、ウィンドウ表示、測定用 Timer 10ms、ウォームアップは WARM 秒(既定 1)
+T01 backend=default warm=0 run=1 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=62.3 gap_n=293 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=2 bench mode=idle rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=62.1 gap_n=294 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=3 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=64.2 gap_n=293 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=1 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=60.6 gap_n=294 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=2 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=67.8 gap_n=293 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=3 bench mode=stage1 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=58.9 gap_n=294 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=1 bench mode=stage2 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=66.0 gap_n=292 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=2 bench mode=stage2 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=62.2 gap_n=292 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=3 bench mode=stage2 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=64.5 gap_n=292 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=1 bench mode=stage3 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=60.1 gap_n=294 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=2 bench mode=stage3 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=60.6 gap_n=294 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=0 run=3 bench mode=stage3 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=59.2 gap_n=294 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=1 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=2 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=3 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=1 bench mode=stage1 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=299 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=2 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.3 gap_n=299 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=3 bench mode=stage1 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=1 bench mode=stage2 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=2 bench mode=stage2 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=3 bench mode=stage2 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=1 bench mode=stage3 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=12.2 gap_n=299 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=2 bench mode=stage3 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=11.3 gap_n=299 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=default warm=1 run=3 bench mode=stage3 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=12.0 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=1 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.5 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=2 bench mode=idle rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=3 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.5 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=1 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=2 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=3 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.5 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=1 bench mode=stage2 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=2 bench mode=stage2 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=3 bench mode=stage2 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=1 bench mode=stage3 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=11.5 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=2 bench mode=stage3 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.5 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=0 run=3 bench mode=stage3 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.5 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=1 bench mode=idle rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=2 bench mode=idle rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=3 bench mode=idle rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=1 bench mode=stage1 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=2 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=3 bench mode=stage1 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=1 bench mode=stage2 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=2 bench mode=stage2 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=3 bench mode=stage2 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=1 bench mode=stage3 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.8 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=2 bench mode=stage3 rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.7 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T01 backend=winit-software warm=1 run=3 bench mode=stage3 rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.6 gap_n=298 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T02 hz=100 run=1 bench mode=invoke rate=100 dur=3.00 sent=301 send_s=3.000 actual_hz=100 applied=301 gap_max_ms=11.9 gap_n=298 backlog_max=1 delay_mean_us=114 delay_max_ms=1.39 final_ms=0.10
+T02 hz=100 run=2 bench mode=invoke rate=100 dur=3.00 sent=301 send_s=3.000 actual_hz=100 applied=301 gap_max_ms=12.2 gap_n=298 backlog_max=1 delay_mean_us=112 delay_max_ms=1.90 final_ms=0.13
+T02 hz=100 run=3 bench mode=invoke rate=100 dur=3.00 sent=301 send_s=3.000 actual_hz=100 applied=301 gap_max_ms=11.8 gap_n=298 backlog_max=1 delay_mean_us=109 delay_max_ms=1.67 final_ms=0.13
+T02 hz=100 run=1 bench mode=latest rate=100 dur=3.01 sent=301 send_s=3.000 actual_hz=100 applied=188 gap_max_ms=11.9 gap_n=299 backlog_max=0 delay_mean_us=5073 delay_max_ms=13.11 final_ms=13.11
+T02 hz=100 run=2 bench mode=latest rate=100 dur=3.02 sent=301 send_s=3.000 actual_hz=100 applied=188 gap_max_ms=12.6 gap_n=297 backlog_max=0 delay_mean_us=4970 delay_max_ms=13.38 final_ms=13.38
+T02 hz=100 run=3 bench mode=latest rate=100 dur=3.02 sent=301 send_s=3.000 actual_hz=100 applied=188 gap_max_ms=12.3 gap_n=300 backlog_max=0 delay_mean_us=5115 delay_max_ms=13.20 final_ms=13.20
+T02 hz=1000 run=1 bench mode=invoke rate=1000 dur=3.01 sent=3001 send_s=3.000 actual_hz=1000 applied=3001 gap_max_ms=11.0 gap_n=300 backlog_max=2 delay_mean_us=67 delay_max_ms=1.75 final_ms=0.07
+T02 hz=1000 run=2 bench mode=invoke rate=1000 dur=3.00 sent=3001 send_s=3.000 actual_hz=1000 applied=3001 gap_max_ms=11.4 gap_n=299 backlog_max=2 delay_mean_us=62 delay_max_ms=1.89 final_ms=0.08
+T02 hz=1000 run=3 bench mode=invoke rate=1000 dur=3.01 sent=3001 send_s=3.000 actual_hz=1000 applied=3001 gap_max_ms=11.0 gap_n=300 backlog_max=2 delay_mean_us=63 delay_max_ms=1.81 final_ms=0.13
+T02 hz=1000 run=1 bench mode=latest rate=1000 dur=3.02 sent=3001 send_s=3.000 actual_hz=1000 applied=188 gap_max_ms=12.1 gap_n=299 backlog_max=0 delay_mean_us=601 delay_max_ms=13.03 final_ms=13.03
+T02 hz=1000 run=2 bench mode=latest rate=1000 dur=3.02 sent=3001 send_s=3.000 actual_hz=1000 applied=188 gap_max_ms=12.1 gap_n=299 backlog_max=0 delay_mean_us=551 delay_max_ms=13.59 final_ms=13.59
+T02 hz=1000 run=3 bench mode=latest rate=1000 dur=3.02 sent=3001 send_s=3.000 actual_hz=1000 applied=188 gap_max_ms=12.2 gap_n=299 backlog_max=0 delay_mean_us=579 delay_max_ms=14.66 final_ms=14.66
+T02 hz=10000 run=1 bench mode=invoke rate=10000 dur=3.01 sent=30001 send_s=3.000 actual_hz=10000 applied=30001 gap_max_ms=10.9 gap_n=300 backlog_max=23 delay_mean_us=129 delay_max_ms=4.88 final_ms=0.04
+T02 hz=10000 run=2 bench mode=invoke rate=10000 dur=3.00 sent=30001 send_s=3.000 actual_hz=10000 applied=30001 gap_max_ms=10.4 gap_n=300 backlog_max=22 delay_mean_us=118 delay_max_ms=2.86 final_ms=0.04
+T02 hz=10000 run=3 bench mode=invoke rate=10000 dur=3.01 sent=30001 send_s=3.000 actual_hz=10000 applied=30001 gap_max_ms=11.5 gap_n=300 backlog_max=23 delay_mean_us=136 delay_max_ms=3.10 final_ms=0.05
+T02 hz=10000 run=1 bench mode=latest rate=10000 dur=3.02 sent=30001 send_s=3.000 actual_hz=10000 applied=188 gap_max_ms=11.8 gap_n=300 backlog_max=0 delay_mean_us=119 delay_max_ms=12.64 final_ms=12.64
+T02 hz=10000 run=2 bench mode=latest rate=10000 dur=3.02 sent=30001 send_s=3.000 actual_hz=10000 applied=188 gap_max_ms=12.6 gap_n=299 backlog_max=0 delay_mean_us=124 delay_max_ms=13.46 final_ms=13.46
+T02 hz=10000 run=3 bench mode=latest rate=10000 dur=3.02 sent=30001 send_s=3.000 actual_hz=10000 applied=188 gap_max_ms=12.6 gap_n=299 backlog_max=0 delay_mean_us=127 delay_max_ms=13.77 final_ms=13.77
+T02 hz=0 run=1 bench mode=invoke rate=0 dur=3.48 sent=100000 send_s=0.030 actual_hz=3339810 applied=100000 gap_max_ms=10.4 gap_n=347 backlog_max=99063 delay_mean_us=1719256 delay_max_ms=3445.46 final_ms=3445.49
+T02 hz=0 run=2 bench mode=invoke rate=0 dur=3.46 sent=100000 send_s=0.040 actual_hz=2474258 applied=100000 gap_max_ms=19.8 gap_n=344 backlog_max=98948 delay_mean_us=1707472 delay_max_ms=3399.70 final_ms=3399.73
+T02 hz=0 run=3 bench mode=invoke rate=0 dur=3.39 sent=100000 send_s=0.031 actual_hz=3273595 applied=100000 gap_max_ms=17.6 gap_n=337 backlog_max=99111 delay_mean_us=1661281 delay_max_ms=3338.50 final_ms=3338.54
+T02 hz=0 run=1 bench mode=latest rate=0 dur=3.02 sent=100020262 send_s=3.000 actual_hz=33340087 applied=188 gap_max_ms=11.8 gap_n=300 backlog_max=0 delay_mean_us=70 delay_max_ms=12.52 final_ms=12.52
+T02 hz=0 run=2 bench mode=latest rate=0 dur=3.02 sent=96897576 send_s=3.000 actual_hz=32299191 applied=188 gap_max_ms=12.1 gap_n=300 backlog_max=0 delay_mean_us=68 delay_max_ms=12.19 final_ms=12.19
+T02 hz=0 run=3 bench mode=latest rate=0 dur=3.02 sent=97837205 send_s=3.000 actual_hz=32612401 applied=188 gap_max_ms=11.7 gap_n=300 backlog_max=0 delay_mean_us=74 delay_max_ms=13.19 final_ms=13.19
+T04T05 run=1 bench mode=idle rate=0 dur=3.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=2 bench mode=idle rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.6 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=3 bench mode=idle rate=0 dur=3.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=297 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=1 bench mode=ui-block rate=0 dur=2.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=1007.2 gap_n=100 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=2 bench mode=ui-block rate=0 dur=2.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=1006.7 gap_n=100 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=3 bench mode=ui-block rate=0 dur=2.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=1006.7 gap_n=100 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=1 bench mode=worker-block rate=0 dur=2.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=198 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=2 bench mode=worker-block rate=0 dur=2.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=198 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=3 bench mode=worker-block rate=0 dur=2.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=199 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=1 bench mode=async-await rate=0 dur=2.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=10.4 gap_n=198 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=2 bench mode=async-await rate=0 dur=2.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=11.0 gap_n=198 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=3 bench mode=async-await rate=0 dur=2.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=11.2 gap_n=199 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=1 bench mode=async-block rate=0 dur=2.00 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=1008.7 gap_n=100 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=2 bench mode=async-block rate=0 dur=2.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=1006.8 gap_n=100 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00
+T04T05 run=3 bench mode=async-block rate=0 dur=2.01 sent=0 send_s=0.000 actual_hz=0 applied=0 gap_max_ms=1005.9 gap_n=100 backlog_max=0 delay_mean_us=0 delay_max_ms=0.00 final_ms=0.00

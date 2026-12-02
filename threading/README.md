@@ -20,3 +20,12 @@ scripts/compile-fail.sh                                 # 別スレッドで UI 
 | e4_async / e4_no_compat | `spawn_local` と tokio(`async_compat::Compat` の有無) |
 | e5_lifetime、examples/lifetime_winit | drop 後・イベントループ終了後の呼び出し(winit は Xvfb で確認) |
 | e6_changed | `invoke_from_event_loop` の中でプロパティを設定した直後の `changed` ハンドラ |
+
+## winit での測定(Xvfb、リリースビルド、ウィンドウ表示)
+
+| スクリプト | 内容 | 記録 |
+|---|---|---|
+| `scripts/bench.sh` | `examples/bench_winit.rs` を条件ごとに 3 回実行(約 10 分)。Timer の最大の間隔の切り分け(ウォームアップの有無、レンダラー)、送信頻度 100Hz / 1kHz / 10kHz / 全力での比較、UI のブロックと async のブロック | `results/bench.log`、`results/bench-summary.md`(最小 / 中央値 / 最大) |
+| `scripts/changed-compare.sh` | `changed` ハンドラのタイミングを Slint 1.18.0 と 1.19.1 で比較(`examples/changed_winit.rs`) | `results/changed.log` |
+
+`examples/flood_winit.rs` は最初の確認用で、`bench_winit` の `invoke` / `latest` に置き換えました(クロージャの中身が違うため、値は一致しません)。測定値は、この PC と Xvfb での値で、実機の性能を示すものではありません。測定に使ったレンダラーの名前は確認していません。
