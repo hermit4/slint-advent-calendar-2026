@@ -2,6 +2,7 @@
 // 使い方: thread_demo <idle|ui-block|worker|worker-blocking|ui-deadlock>
 #include "main.h"
 
+#include <atomic>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -22,7 +23,7 @@ int main(int argc, char **argv)
     Clock::time_point last;
     double max_ms = 0;
     int n = 0;
-    std::string note;
+    std::atomic<int> blocking_result { -1 }; // ワーカーが書き、UI スレッドが最後に読む
 
     warm.start(slint::TimerMode::SingleShot, 1s, [&] {
         last = Clock::now();
@@ -33,7 +34,10 @@ int main(int argc, char **argv)
             ++n;
         });
         stop.start(slint::TimerMode::SingleShot, 2s, [&] {
-            std::printf("cpp mode=%s gap_max_ms=%.1f gap_n=%d %s\n", mode.c_str(), max_ms, n, note.c_str());
+            std::printf("cpp mode=%s gap_max_ms=%.1f gap_n=%d", mode.c_str(), max_ms, n);
+            if (mode == "worker-blocking")
+                std::printf(" blocking_invoke の戻り値(counter)=%d", blocking_result.load());
+            std::printf("\n");
             slint::quit_event_loop();
         });
         trigger.start(slint::TimerMode::SingleShot, 300ms, [&] {
@@ -47,13 +51,13 @@ int main(int argc, char **argv)
                     });
                 }).detach();
             } else if (mode == "worker-blocking") {
-                // ワーカーから、UI の値を読む(完了まで待つ)
-                std::thread([weak, &note] {
+                // ワーカーから、UI の値を読む(完了まで待つ。sleep などの負荷はなく、軽い呼び出し)
+                std::thread([weak, &blocking_result] {
                     int v = slint::blocking_invoke_from_event_loop([weak] {
                         auto h = weak.lock();
                         return (*h)->get_counter();
                     });
-                    note = "blocking_invoke の戻り値(counter)=" + std::to_string(v);
+                    blocking_result = v;
                 }).detach();
             } else if (mode == "ui-deadlock") {
                 // 見張り: 2 秒たっても戻らなければ、デッドロックとして報告して終了する

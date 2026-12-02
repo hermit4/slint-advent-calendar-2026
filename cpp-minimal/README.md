@@ -18,6 +18,7 @@ cmake --build build-prebuilt
 |---|---|---|
 | `scripts/build-fetch.sh` | FetchContent でビルドし、所要時間を記録(ネットワークが要る) | `results/build-fetch.log` |
 | `scripts/build-prebuilt.sh` | ビルド済みバイナリを取得してビルドし、所要時間を記録(ネットワークが要る) | `results/build-prebuilt.log` |
+| `scripts/compare-headers.sh` | FetchContent 版とビルド済みバイナリ版の生成物(`main.h`、`slint_generated_main_1.cpp`)の比較 | `results/compare-headers.log` |
 | `scripts/variants.sh` | `slint_target_sources` の渡し方、`NAMESPACE`、`COMPILATION_UNITS` で何が生成されるか(`PREFIX` が要る) | `results/variants.log` |
 | `scripts/threads.sh` | ワーカーからの更新、`blocking_invoke_from_event_loop`、10ms の Timer の最大の間隔(`PREFIX` が要る。Xvfb) | `results/threads.log` |
 

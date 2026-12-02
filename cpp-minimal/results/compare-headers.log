@@ -1,0 +1,8 @@
+main.h: 行数 fetch=367 prebuilt=367
+  diff: 同一
+slint_generated_main_1.cpp: 行数 fetch=1363 prebuilt=1363
+  diff: 差あり(下は先頭 6 行)
+2c2
+< #include "<sample>/build-fetch/main.h"
+---
+> #include "<sample>/build-prebuilt/main.h"

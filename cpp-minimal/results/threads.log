@@ -1,15 +1,15 @@
-# 2026-12-02T08:37Z Slint 1.19.1(ビルド済みバイナリ)、Xvfb、リリースビルド、ウォームアップ 1 秒、測定 2 秒
-cpp mode=idle gap_max_ms=10.4 gap_n=198 
-cpp mode=idle gap_max_ms=10.3 gap_n=198 
-cpp mode=idle gap_max_ms=10.4 gap_n=198 
-cpp mode=ui-block gap_max_ms=1008.0 gap_n=99 
-cpp mode=ui-block gap_max_ms=1008.8 gap_n=99 
-cpp mode=ui-block gap_max_ms=1009.2 gap_n=99 
-cpp mode=worker gap_max_ms=10.4 gap_n=198 
-cpp mode=worker gap_max_ms=10.3 gap_n=198 
-cpp mode=worker gap_max_ms=10.4 gap_n=198 
-cpp mode=worker-blocking gap_max_ms=10.3 gap_n=198 blocking_invoke の戻り値(counter)=42
-cpp mode=worker-blocking gap_max_ms=10.4 gap_n=199 blocking_invoke の戻り値(counter)=42
+# 2026-12-02T08:48Z Slint 1.19.1(ビルド済みバイナリ)、Xvfb、リリースビルド、ウォームアップ 1 秒、測定 2 秒
+cpp mode=idle gap_max_ms=10.3 gap_n=199
+cpp mode=idle gap_max_ms=10.4 gap_n=199
+cpp mode=idle gap_max_ms=10.4 gap_n=199
+cpp mode=ui-block gap_max_ms=1008.7 gap_n=99
+cpp mode=ui-block gap_max_ms=1009.2 gap_n=99
+cpp mode=ui-block gap_max_ms=1009.1 gap_n=99
+cpp mode=worker gap_max_ms=10.4 gap_n=198
+cpp mode=worker gap_max_ms=10.4 gap_n=198
+cpp mode=worker gap_max_ms=10.3 gap_n=199
+cpp mode=worker-blocking gap_max_ms=10.3 gap_n=199 blocking_invoke の戻り値(counter)=42
+cpp mode=worker-blocking gap_max_ms=10.4 gap_n=198 blocking_invoke の戻り値(counter)=42
 cpp mode=worker-blocking gap_max_ms=10.4 gap_n=198 blocking_invoke の戻り値(counter)=42
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
 cpp mode=ui-deadlock UI スレッドから blocking_invoke_from_event_loop を呼ぶと、1.5 秒たっても戻らなかった(デッドロック)
