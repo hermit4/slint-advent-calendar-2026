@@ -4,8 +4,6 @@
 #include <cstdio>
 #include <thread>
 
-using namespace std::chrono_literals;
-
 // 例 1: invoke_from_event_loop で UI スレッドに依頼し、その中で lock() して、プロパティを更新する
 void update_from_worker(slint::ComponentWeakHandle<AppWindow> weak)
 {
@@ -19,7 +17,12 @@ void update_from_worker(slint::ComponentWeakHandle<AppWindow> weak)
 // 例 2: blocking_invoke_from_event_loop で、UI スレッドで実行した結果(UI の値)を受け取る
 int read_from_worker(slint::ComponentWeakHandle<AppWindow> weak)
 {
-    return slint::blocking_invoke_from_event_loop([weak] { return (*weak.lock())->get_counter(); });
+    return slint::blocking_invoke_from_event_loop([weak] {
+        if (auto handle = weak.lock()) {
+            return (*handle)->get_counter();
+        }
+        return -1; // コンポーネントが破棄済み
+    });
 }
 
 int main()
