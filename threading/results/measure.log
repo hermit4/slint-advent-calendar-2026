@@ -43,3 +43,19 @@ lifetime_winit: drop 後の upgrade_in_event_loop: 登録の結果=Ok(())、ク�
 lifetime_winit: イベントループ終了後の invoke_from_event_loop: Ok(())
 lifetime_winit: 終了直後に、クロージャが呼ばれたか=false
 lifetime_winit: イベントループをもう一度回した後に、クロージャが呼ばれたか=true
+# 追記(2026-12-02): winit(Xvfb、リリースビルド、ウィンドウ表示)での洪水。各 3 回。scripts/measure.sh の flood_winit の部分と同じ条件
+flood_winit(invoke, N=100000): 全体 1632ms、最後の値を送ってから反映まで 1537ms、Timer の最大の間隔 10ms(回数 157)
+flood_winit(invoke, N=100000): 全体 1603ms、最後の値を送ってから反映まで 1515ms、Timer の最大の間隔 10ms(回数 154)
+flood_winit(invoke, N=100000): 全体 1591ms、最後の値を送ってから反映まで 1507ms、Timer の最大の間隔 10ms(回数 153)
+flood_winit(invoke, N=1000000): 全体 15125ms、最後の値を送ってから反映まで 14818ms、Timer の最大の間隔 10ms(回数 1505)
+flood_winit(invoke, N=1000000): 全体 15125ms、最後の値を送ってから反映まで 14812ms、Timer の最大の間隔 10ms(回数 1505)
+flood_winit(invoke, N=1000000): 全体 14992ms、最後の値を送ってから反映まで 14675ms、Timer の最大の間隔 10ms(回数 1492)
+flood_winit(latest, N=2): 全体 1011ms、最後の値を送ってから反映まで 10ms、Timer の最大の間隔 65ms(回数 95)
+flood_winit(latest, N=2): 全体 1009ms、最後の値を送ってから反映まで 8ms、Timer の最大の間隔 63ms(回数 95)
+flood_winit(latest, N=2): 全体 1009ms、最後の値を送ってから反映まで 9ms、Timer の最大の間隔 80ms(回数 93)
+flood_winit(latest, N=1000): 全体 1010ms、最後の値を送ってから反映まで 10ms、Timer の最大の間隔 65ms(回数 94)
+flood_winit(latest, N=1000): 全体 1011ms、最後の値を送ってから反映まで 11ms、Timer の最大の間隔 81ms(回数 93)
+flood_winit(latest, N=1000): 全体 1007ms、最後の値を送ってから反映まで 7ms、Timer の最大の間隔 62ms(回数 94)
+flood_winit(latest, N=100000): 全体 1016ms、最後の値を送ってから反映まで 15ms、Timer の最大の間隔 70ms(回数 94)
+flood_winit(latest, N=100000): 全体 1008ms、最後の値を送ってから反映まで 8ms、Timer の最大の間隔 62ms(回数 94)
+flood_winit(latest, N=100000): 全体 1007ms、最後の値を送ってから反映まで 7ms、Timer の最大の間隔 70ms(回数 94)

@@ -22,5 +22,11 @@ if command -v Xvfb >/dev/null; then
   echo "=== example lifetime_winit (Xvfb)" | tee -a "$LOG"
   Xvfb :98 -screen 0 640x480x24 >/dev/null 2>&1 & XP=$!; sleep 1
   DISPLAY=:98 cargo run --locked --example lifetime_winit 2>&1 | grep -E "^lifetime_winit|panicked" | tee -a "$LOG"
+  for m in "invoke 100000" "invoke 1000000" "latest 2" "latest 1000" "latest 100000"; do
+    set -- $m
+    for r in 1 2 3; do
+      DISPLAY=:98 N=$2 cargo run --release --locked --example flood_winit -- $1 2>&1 | grep -E "^flood_winit|panicked" | tee -a "$LOG"
+    done
+  done
   kill $XP
 fi
