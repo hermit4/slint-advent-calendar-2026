@@ -16,5 +16,5 @@ fn main() {
 }
 RS
 LOG=results/compile-fail.log
-(cd "$W" && cargo build --example bad 2>&1 | grep -E "^error|^  *= note|cannot be sent|Send|-->" | head -12) | sed "s#$W#<work>#g" | tee "$LOG"
+(cd "$W" && cargo build --example bad 2>&1 | grep -E "^error|^  *= note|cannot be sent|Send|-->" | head -12) | sed "s#$W#<work>#g; s#$HOME#~#g" | tee "$LOG"
 rm -rf "$W"
