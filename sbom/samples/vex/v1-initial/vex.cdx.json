@@ -1,0 +1,56 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:6593d07d-4072-4936-ac75-7d619f6599cf",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-07T09:00:00Z",
+    "tools": [
+      {
+        "vendor": "手書き",
+        "name": "example"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "vuln-demo",
+      "version": "0.1.0",
+      "bom-ref": "path+file://<work>/vuln-demo#0.1.0"
+    }
+  },
+  "vulnerabilities": [
+    {
+      "id": "RUSTSEC-2021-0003",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2021-0003"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_present",
+        "detail": "既定の feature の構成(--features を付けないビルド)では、smallvec は SBOM にも cargo tree にも現れず、compiler-artifact にも含まれない。Cargo.lock にだけ載っている。"
+      },
+      "affects": [
+        {
+          "ref": "path+file://<work>/vuln-demo#0.1.0"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0003",
+      "source": {
+        "name": "RustSec",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2021-0003"
+      },
+      "analysis": {
+        "state": "in_triage",
+        "detail": "feature old-smallvec を有効にした構成では smallvec 0.6.13 がビルドされる。insert_many を呼ぶかどうか、悪用の可能性は評価していない。"
+      },
+      "affects": [
+        {
+          "ref": "registry+https://github.com/rust-lang/crates.io-index#smallvec@0.6.13"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.invalid/vex/vuln-demo/old-smallvec/1",
+  "author": "(例)作成者名",
+  "timestamp": "2026-12-07T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "RUSTSEC-2021-0003"
+      },
+      "products": [
+        {
+          "@id": "https://example.invalid/products/vuln-demo/old-smallvec",
+          "identifiers": {
+            "purl": "pkg:cargo/vuln-demo@0.1.0"
+          },
+          "hashes": {
+            "sha-256": "1c67cb7fae687f88a2eb5f11e4bb237b316f59d8043be3f2aaa955466139f53c"
+          },
+          "subcomponents": [
+            {
+              "@id": "pkg:cargo/smallvec@0.6.13"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation"
+    }
+  ]
+}

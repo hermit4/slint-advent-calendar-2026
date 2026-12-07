@@ -1,0 +1,65 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.7",
+ "serialNumber": "urn:uuid:6b18306e-0f70-4c34-a4fd-2542669724dc",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-07T10:00:00Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "手書き(例)"
+    }
+   ]
+  },
+  "component": {
+   "type": "application",
+   "name": "vuln-demo",
+   "version": "0.1.0",
+   "bom-ref": "vuln-demo-default",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "579bc437b16aa05a0dabb0768839461157218ce1beda32cb06d4550abd145a69"
+    }
+   ],
+   "properties": [
+    {
+     "name": "example:cargo-features",
+     "value": "(なし。default = [])"
+    },
+    {
+     "name": "example:cargo-profile",
+     "value": "release"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "bom",
+     "url": "urn:cdx:5d2b9770-0441-48d4-887a-6f0b45c1751d/1",
+     "comment": "この構成の SBOM(BOM-Link)"
+    }
+   ]
+  }
+ },
+ "vulnerabilities": [
+  {
+   "id": "RUSTSEC-2021-0003",
+   "source": {
+    "name": "RustSec",
+    "url": "https://rustsec.org/advisories/RUSTSEC-2021-0003"
+   },
+   "analysis": {
+    "state": "not_affected",
+    "justification": "code_not_present",
+    "detail": "この構成(feature なしの release ビルド)では、smallvec は SBOM・cargo tree・compiler-artifact のいずれにも現れない。Cargo.lock にだけ載っている。"
+   },
+   "affects": [
+    {
+     "ref": "urn:cdx:5d2b9770-0441-48d4-887a-6f0b45c1751d/1#no-such-component"
+    }
+   ]
+  }
+ ]
+}

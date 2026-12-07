@@ -1,0 +1,28 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.invalid/vex/vuln-demo/default/1",
+  "author": "(例)作成者名",
+  "timestamp": "2026-12-07T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "RUSTSEC-2021-0003"
+      },
+      "products": [
+        {
+          "@id": "https://example.invalid/products/vuln-demo/default",
+          "identifiers": {
+            "purl": "pkg:cargo/vuln-demo@0.1.0"
+          },
+          "hashes": {
+            "sha-256": "579bc437b16aa05a0dabb0768839461157218ce1beda32cb06d4550abd145a69"
+          }
+        }
+      ],
+      "status": "not_affected",
+      "justification": "component_not_present",
+      "impact_statement": "この構成(feature なしの release ビルド)では smallvec はビルドされない(Cargo.lock にだけ載っている)"
+    }
+  ]
+}

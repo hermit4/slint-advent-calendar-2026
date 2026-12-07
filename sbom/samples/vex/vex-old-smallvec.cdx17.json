@@ -1,0 +1,64 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.7",
+ "serialNumber": "urn:uuid:7d018617-e067-4d0b-bf9a-a8fe89365291",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-07T10:00:00Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "手書き(例)"
+    }
+   ]
+  },
+  "component": {
+   "type": "application",
+   "name": "vuln-demo",
+   "version": "0.1.0",
+   "bom-ref": "vuln-demo-old-smallvec",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1c67cb7fae687f88a2eb5f11e4bb237b316f59d8043be3f2aaa955466139f53c"
+    }
+   ],
+   "properties": [
+    {
+     "name": "example:cargo-features",
+     "value": "old-smallvec"
+    },
+    {
+     "name": "example:cargo-profile",
+     "value": "release"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "bom",
+     "url": "urn:cdx:07165980-5fc7-4c38-9d86-49ba145c90d0/1",
+     "comment": "この構成の SBOM(BOM-Link)"
+    }
+   ]
+  }
+ },
+ "vulnerabilities": [
+  {
+   "id": "RUSTSEC-2021-0003",
+   "source": {
+    "name": "RustSec",
+    "url": "https://rustsec.org/advisories/RUSTSEC-2021-0003"
+   },
+   "analysis": {
+    "state": "in_triage",
+    "detail": "この構成では smallvec 0.6.13 がビルドされる。insert_many を呼ぶか、悪用できるかは評価していない。"
+   },
+   "affects": [
+    {
+     "ref": "urn:cdx:07165980-5fc7-4c38-9d86-49ba145c90d0/1#smallvec-0.6.13"
+    }
+   ]
+  }
+ ]
+}

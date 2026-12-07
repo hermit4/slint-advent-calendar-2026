@@ -1,0 +1,92 @@
+[
+ {
+  "doc": "samples/cyclonedx/sbom-default.cdx17.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/cyclonedx/sbom-old-smallvec.cdx17.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/spdx/vuln-demo-lock.spdx23.json",
+  "schema": "spdx-2.3.schema.json",
+  "draft": "2019",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/vex/vex-default.cdx17.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/vex/vex-old-smallvec.cdx17.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/vex/vex-default.openvex.json",
+  "schema": "openvex.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/vex/vex-old-smallvec.openvex.json",
+  "schema": "openvex.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/invalid/neg-cdx-vex-no-specversion.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "fail"
+ },
+ {
+  "doc": "samples/invalid/neg-cdx-vex-bad-state.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "fail"
+ },
+ {
+  "doc": "samples/invalid/neg-openvex-bad-status.json",
+  "schema": "openvex.schema.json",
+  "draft": "2020",
+  "expect": "fail"
+ },
+ {
+  "doc": "samples/invalid/neg-openvex-not-affected-without-reason.json",
+  "schema": "openvex.schema.json",
+  "draft": "2020",
+  "expect": "fail"
+ },
+ {
+  "doc": "samples/cyclonedx/tool-output/sbom-default.cdx17.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/cyclonedx/tool-output/sbom-old-smallvec.cdx17.json",
+  "schema": "bom-1.7.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/vex/v1-initial/vex.cdx.json",
+  "schema": "bom-1.4.schema.json",
+  "draft": "7",
+  "expect": "pass"
+ },
+ {
+  "doc": "samples/vex/v1-initial/vex.openvex.json",
+  "schema": "openvex.schema.json",
+  "draft": "2020",
+  "expect": "pass"
+ }
+]

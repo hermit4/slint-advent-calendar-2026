@@ -1,0 +1,130 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.7",
+ "version": 1,
+ "serialNumber": "urn:uuid:07165980-5fc7-4c38-9d86-49ba145c90d0",
+ "metadata": {
+  "timestamp": "2026-12-07T09:36:55.328766485Z",
+  "tools": [
+   {
+    "vendor": "CycloneDX",
+    "name": "cargo-cyclonedx",
+    "version": "0.5.10"
+   }
+  ],
+  "component": {
+   "type": "application",
+   "bom-ref": "vuln-demo-old-smallvec",
+   "name": "vuln-demo",
+   "version": "0.1.0",
+   "description": "SBOM・VEX の説明用の検証専用プロジェクト。脆弱性勧告の検出結果と VEX の確認だけに使う。実行や利用はしない",
+   "scope": "required",
+   "purl": "pkg:cargo/vuln-demo@0.1.0?download_url=file://.",
+   "components": [
+    {
+     "type": "application",
+     "bom-ref": "vuln-demo-old-smallvec-bin-target-0",
+     "name": "vuln-demo",
+     "version": "0.1.0",
+     "purl": "pkg:cargo/vuln-demo@0.1.0?download_url=file://.#src/main.rs"
+    }
+   ]
+  },
+  "properties": [
+   {
+    "name": "cdx:rustc:sbom:target:triple",
+    "value": "x86_64-unknown-linux-gnu"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "maybe-uninit-2.0.0",
+   "name": "maybe-uninit",
+   "version": "2.0.0",
+   "description": "MaybeUninit for friends of backwards compatibility",
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "60302e4db3a61da70c0cb7991976248362f30319e88850c487b9b95bbf059e00"
+    }
+   ],
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ],
+   "purl": "pkg:cargo/maybe-uninit@2.0.0",
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/est31/maybe-uninit"
+    }
+   ],
+   "authors": [
+    {
+     "name": "est31",
+     "email": "MTest31@outlook.com"
+    },
+    {
+     "name": "The Rust Project Developers"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "smallvec-0.6.13",
+   "name": "smallvec",
+   "version": "0.6.13",
+   "description": "'Small vector' optimization: store up to a small number of items on the stack",
+   "scope": "required",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f7b0758c52e15a8b5e3691eae6cc559f08eee9406e548a4477ba4e67770a82b6"
+    }
+   ],
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ],
+   "purl": "pkg:cargo/smallvec@0.6.13",
+   "externalReferences": [
+    {
+     "type": "documentation",
+     "url": "https://doc.servo.org/smallvec/"
+    },
+    {
+     "type": "vcs",
+     "url": "https://github.com/servo/rust-smallvec"
+    }
+   ],
+   "authors": [
+    {
+     "name": "Simon Sapin",
+     "email": "simon.sapin@exyr.org"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "vuln-demo-old-smallvec",
+   "dependsOn": [
+    "smallvec-0.6.13"
+   ]
+  },
+  {
+   "ref": "maybe-uninit-2.0.0"
+  },
+  {
+   "ref": "smallvec-0.6.13",
+   "dependsOn": [
+    "maybe-uninit-2.0.0"
+   ]
+  }
+ ]
+}
