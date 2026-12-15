@@ -1,0 +1,70 @@
+import { Slider, Switch, Button, GroupBox, VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component SettingsWindow inherits Window {
+    title: "設定";
+    preferred-width: 360px;
+
+    // 既定値
+    out property <int> default-volume: 50;
+    out property <bool> default-notifications: true;
+
+    // 現在の設定値(ホスト側から読み書きできる)
+    in-out property <int> volume: default-volume;
+    in-out property <bool> notifications-enabled: default-notifications;
+
+    callback reset-requested();
+
+    VerticalBox {
+        alignment: start;
+
+        GroupBox {
+            title: "音量";
+            HorizontalBox {
+                padding: 0;
+                Slider {
+                    minimum: 0;
+                    maximum: 100;
+                    step: 1;
+                    value: root.volume;
+                    changed(v) => { root.volume = round(v); }
+                }
+                Text {
+                    text: root.volume;
+                    min-width: 32px;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        GroupBox {
+            title: "通知";
+            Switch {
+                text: "通知を受け取る";
+                checked <=> root.notifications-enabled;
+            }
+        }
+
+        GroupBox {
+            title: "現在の設定";
+            VerticalLayout {
+                spacing: 4px;
+                Text { text: "音量: \{root.volume}"; }
+                Text { text: "通知: " + (root.notifications-enabled ? "オン" : "オフ"); }
+            }
+        }
+
+        HorizontalBox {
+            padding: 0;
+            alignment: end;
+            Button {
+                text: "リセット";
+                clicked => {
+                    root.volume = root.default-volume;
+                    root.notifications-enabled = root.default-notifications;
+                    root.reset-requested();
+                }
+            }
+        }
+    }
+}
