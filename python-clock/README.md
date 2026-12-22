@@ -11,8 +11,11 @@ Slint-Python(slint 1.19.1b1)で作ったアナログ時計です。2024 年に�
 |---|---|
 | `clock.slint` | 画面。320x240、背景 `#646464` |
 | `clock.py` | 時刻から針の角度を求め、Slint に渡す |
+| `clock.qml` | PySide6(QML)版の画面。`clock.slint` と同じ寸法と見た目 |
+| `clock_pyside.py` | PySide6 版の起動。角度の計算は `clock.py` を共通で使う |
 | `test_clock.py` | 角度の計算のテスト(画面は使わない) |
-| `images/clock-10-08-42.png` | `--at 10:08:42` で起動して数秒後の画面(Xvfb) |
+| `images/clock-10-08-42.png` | Slint 版を `--at 10:08:42` で起動して数秒後の画面(Xvfb) |
+| `images/clock-pyside-10-08-42.png` | PySide6 版を同じ条件で起動した画面(Xvfb) |
 | `results/` | テストとコンパイルのログ |
 
 ## 動かす
@@ -25,6 +28,14 @@ python3 -m venv .venv
 .venv/bin/python test_clock.py             # テスト
 ```
 
+PySide6 版は、別の venv に入れて動かします(`clock.py` の `import` のため、このディレクトリで実行します)。
+
+```sh
+python3 -m venv .venv-pyside
+.venv-pyside/bin/pip install PySide6_Essentials==6.12.1
+.venv-pyside/bin/python clock_pyside.py --at 10:08:42
+```
+
 `slint` はベータ版なので、版の指定(`==1.19.1b1`)を付けています。Python は 3.12 以上が必要です。
 
 ## 確かめたこと(2026-12-22、実行確認)
@@ -35,6 +46,8 @@ python3 -m venv .venv
 - `.slint` を読み込んでも警告・エラーが出ない(`results/compile.log`)
 - `--at 10:08:42` で起動した画面で、3 本の針の向きが時刻と合う(`images/clock-10-08-42.png`)
 - `--at 10:59:57` で起動して 0.1 秒に満たない間隔で画面を撮り、画像から秒針の向きを求めた。59 秒から 0 秒への折り返しで、秒針は逆回りせず、約 354 度、約 359 度、約 0〜3 度と進んだ
+
+PySide6 版(PySide6_Essentials 6.12.1)は、Xvfb で起動して `--at 10:08:42` の画面を撮り、Slint 版と針の向きが合うことを目で確かめました(`images/clock-pyside-10-08-42.png`)。59 秒から 0 秒への折り返しは、角度を渡す `clock.py` の部分が Slint 版と共通でテスト済みですが、PySide 版の画面では撮っていません。実機の画面での確認もしていません。
 
 ## 2024 年の版との違い
 
