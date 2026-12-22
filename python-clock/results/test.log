@@ -1,0 +1,11 @@
+test_half_past_six (__main__.HandAngles.test_half_past_six) ... ok
+test_hour_hand_moves_with_minutes (__main__.HandAngles.test_hour_hand_moves_with_minutes) ... ok
+test_noon_and_three (__main__.HandAngles.test_noon_and_three) ... ok
+test_never_goes_backwards_across_a_minute (__main__.Unwrapped.test_never_goes_backwards_across_a_minute) ... ok
+test_never_goes_backwards_across_midnight (__main__.Unwrapped.test_never_goes_backwards_across_midnight) ... ok
+test_steps_stay_small (__main__.Unwrapped.test_steps_stay_small) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

@@ -1,0 +1,100 @@
+// アナログ時計。画像は使わず、四角と文字だけで描く。
+// 針の角度は Python から受け取る(0 度が 12 時の向き、時計回りが正)。
+export component Clock inherits Window {
+    title: "Analog clock";
+    width: 320px;
+    height: 240px;
+    background: #646464;
+
+    in property <angle> hour-angle;
+    in property <angle> minute-angle;
+    in property <angle> second-angle;
+    callback tick();
+
+    property <length> cx: self.width / 2;
+    property <length> cy: self.height / 2;
+    property <length> radius: 100px;
+
+    Timer {
+        interval: 100ms;
+        running: true;
+        triggered => { root.tick(); }
+    }
+
+    // 文字板
+    Rectangle {
+        x: root.cx - root.radius;
+        y: root.cy - root.radius;
+        width: root.radius * 2;
+        height: root.radius * 2;
+        border-radius: root.radius;
+        background: #1c2430;
+        border-width: 4px;
+        border-color: #d0d6de;
+    }
+
+    // 目盛り(12 本。3 の倍数は長く)。中心を軸に回す
+    for i in 12 : Rectangle {
+        property <length> inset: 8px;
+        x: root.cx - 1.5px;
+        y: root.cy - root.radius + inset;
+        width: 3px;
+        height: mod(i, 3) == 0 ? 14px : 8px;
+        background: white;
+        transform-rotation: i * 30deg;
+        transform-origin: { x: 1.5px, y: root.radius - inset };
+    }
+
+    Text { x: root.cx - 15px; y: root.cy - root.radius + 24px; width: 30px; text: "12"; color: white; font-size: 14px; horizontal-alignment: center; }
+    Text { x: root.cx + root.radius - 44px; y: root.cy - 9px; width: 30px; text: "3"; color: white; font-size: 14px; horizontal-alignment: center; }
+    Text { x: root.cx - 15px; y: root.cy + root.radius - 42px; width: 30px; text: "6"; color: white; font-size: 14px; horizontal-alignment: center; }
+    Text { x: root.cx - root.radius + 14px; y: root.cy - 9px; width: 30px; text: "9"; color: white; font-size: 14px; horizontal-alignment: center; }
+
+    // 時針
+    Rectangle {
+        x: root.cx - 4px;
+        y: root.cy - 50px;
+        width: 8px;
+        height: 58px;
+        border-radius: 4px;
+        background: #e8edf3;
+        transform-rotation: root.hour-angle;
+        transform-origin: { x: 4px, y: 50px };
+        animate transform-rotation { duration: 250ms; easing: ease-in-out; }
+    }
+
+    // 分針
+    Rectangle {
+        x: root.cx - 3px;
+        y: root.cy - 76px;
+        width: 6px;
+        height: 84px;
+        border-radius: 3px;
+        background: #e8edf3;
+        transform-rotation: root.minute-angle;
+        transform-origin: { x: 3px, y: 76px };
+        animate transform-rotation { duration: 250ms; easing: ease-in-out; }
+    }
+
+    // 秒針(後ろに短い尾がある)
+    Rectangle {
+        x: root.cx - 1px;
+        y: root.cy - 84px;
+        width: 2px;
+        height: 100px;
+        background: #ff5a4d;
+        transform-rotation: root.second-angle;
+        transform-origin: { x: 1px, y: 84px };
+        animate transform-rotation { duration: 250ms; easing: ease-in-out; }
+    }
+
+    // 中心のキャップ
+    Rectangle {
+        x: root.cx - 6px;
+        y: root.cy - 6px;
+        width: 12px;
+        height: 12px;
+        border-radius: 6px;
+        background: #ff5a4d;
+    }
+}
