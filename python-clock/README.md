@@ -2,6 +2,8 @@
 
 Slint-Python(slint 1.19.1b1)で作ったアナログ時計です。2024 年に作った時計(画像を使う版)を、今の Slint で作り直しました。
 
+![左が Slint 版、右が PySide6 版の時計を並べて 30 秒録画した動画](images/clock-slint-pyside.gif)
+
 - 文字板、目盛り、針、キャップは、すべて `Rectangle` と `Text` で描いています。画像ファイルは使いません
 - 針は `transform-rotation`(と `transform-origin`)で回します。Rectangle を回せるのは、全要素で回転できるようになった Slint 1.14 以降です
 - 時刻の取得と角度の計算は Python で行い、`.slint` の Timer(100ms)が `tick` コールバックで呼びます
@@ -16,6 +18,7 @@ Slint-Python(slint 1.19.1b1)で作ったアナログ時計です。2024 年に�
 | `test_clock.py` | 角度の計算のテスト(画面は使わない) |
 | `images/clock-10-08-42.png` | Slint 版を `--at 10:08:42` で起動して数秒後の画面(Xvfb) |
 | `images/clock-pyside-10-08-42.png` | PySide6 版を同じ条件で起動した画面(Xvfb) |
+| `images/clock-slint-pyside.gif` | 2 つを並べて 30 秒録画した動画(左が Slint、右が PySide6。Linux X11 のデスクトップで録画。15fps の GIF) |
 | `results/` | テストとコンパイルのログ |
 
 ## 動かす
