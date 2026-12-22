@@ -6,7 +6,7 @@ import QtQuick.Window
 Window {
     id: root
     visible: true
-    title: "Analog clock"
+    title: "Analog clock (PySide6)"
     width: 320
     height: 240
     minimumWidth: 320

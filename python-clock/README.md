@@ -36,6 +36,12 @@ python3 -m venv .venv-pyside
 .venv-pyside/bin/python clock_pyside.py --at 10:08:42
 ```
 
+2 つを並べると、Slint 版のほうが大きく見えることがあります。Slint は X11 で画面の拡大率を自動で決めるため、環境によっては 320x240 ではなく、その拡大率を掛けた大きさ(確認した PC では 374x280、約 1.17 倍)で開きます。Qt(PySide6)は拡大率 1 のままで 320x240 です。同じ大きさで比べるときは、Slint 側に拡大率を指定します。
+
+```sh
+SLINT_SCALE_FACTOR=1 .venv/bin/python clock.py
+```
+
 `slint` はベータ版なので、版の指定(`==1.19.1b1`)を付けています。Python は 3.12 以上が必要です。
 
 ## 確かめたこと(2026-12-22、実行確認)
