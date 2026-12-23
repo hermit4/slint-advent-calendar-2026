@@ -9,13 +9,24 @@ use glow::HasContext;
 /// 共有する GL コンテキスト。
 pub type Gl = Rc<glow::Context>;
 
-/// Slint から渡された描画 API から GL コンテキストを作る。OpenGL 以外なら `None`。
-pub fn context_from_api(api: &slint::GraphicsAPI<'_>) -> Option<Gl> {
+/// Slint が渡した描画 API から、GL の関数をロードして `glow::Context` を作る。OpenGL 以外なら `None`。
+///
+/// ネイティブの GL コンテキストは作らない。Slint が用意したコンテキストの関数を、
+/// Slint が渡したローダー関数で引くだけである。
+///
+/// # Safety
+///
+/// - `api` は、Slint の描画コールバックが、いま実行中の呼び出しで渡したものであること。
+///   自分で作った `GraphicsAPI`(任意のローダー関数)を渡してはいけない。
+/// - 返した `Gl` と、それを使って作ったこのモジュールの値は、Slint のコンテキストがカレントの間
+///   (`RenderingSetup` から `RenderingTeardown` までのコールバックの中)にだけ使い、
+///   `RenderingTeardown` の中で破棄すること。`Rc` は `glow::Context` の寿命を管理するだけで、
+///   ネイティブのコンテキストが有効かどうかは保証しない。
+pub unsafe fn context_from_api(api: &slint::GraphicsAPI<'_>) -> Option<Gl> {
     match api {
         slint::GraphicsAPI::NativeOpenGL { get_proc_address } => {
-            // SAFETY: ローダー関数は Slint がカレントのコンテキストに対して渡したもので、
-            // 返すアドレスはそのコンテキストの関数。Slint は RenderingSetup から
-            // RenderingTeardown までの間、そのコンテキストを有効に保つ。
+            // SAFETY: 呼び出し側が、この関数の `# Safety` を満たす。つまり `api` は Slint が渡したもので、
+            // ローダー関数は、Slint がカレントにしたコンテキストの関数のアドレスを返す。
             Some(Rc::new(unsafe {
                 glow::Context::from_loader_function_cstr(|name| get_proc_address(name))
             }))

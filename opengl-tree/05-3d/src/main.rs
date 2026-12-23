@@ -9,7 +9,7 @@ mod tree;
 slint::include_modules!();
 
 fn main() -> Result<(), slint::PlatformError> {
-    // OpenGL で描画するレンダラーを明示的に選ぶ(OpenGL 以外なら、ここで失敗する)。
+    // OpenGL を使用するレンダラーを要求する。
     slint::BackendSelector::new().require_opengl().select()?;
 
     let app = App::new()?;
@@ -41,17 +41,20 @@ fn main() -> Result<(), slint::PlatformError> {
         .set_rendering_notifier(move |state, api| match state {
             slint::RenderingState::RenderingSetup => {
                 eprintln!("graphics api: {api:?}");
-                scene = gl::context_from_api(api).and_then(|gl| {
-                    match gl::Scene::new(&gl, &tree::tree()) {
-                        Ok(scene) => {
-                            eprintln!("gl version: {}", gl::version_string(&gl));
-                            eprintln!("depth bits: {}", gl::depth_bits(&gl));
-                            Some(scene)
-                        }
-                        Err(err) => {
-                            eprintln!("cannot create the scene: {err}");
-                            None
-                        }
+                // SAFETY: `api` は、この描画コールバックが、いま渡してきたもの。
+                // 作った値は、このクロージャの `scene` にだけ持つ。使うのは `BeforeRendering`、
+                // 破棄するのは `RenderingTeardown` で、どちらも Slint のコンテキストがカレントのコールバックの中。
+                #[allow(unsafe_code)]
+                let context = unsafe { gl::context_from_api(api) };
+                scene = context.and_then(|gl| match gl::Scene::new(&gl, &tree::tree()) {
+                    Ok(scene) => {
+                        eprintln!("gl version: {}", gl::version_string(&gl));
+                        eprintln!("depth bits: {}", gl::depth_bits(&gl));
+                        Some(scene)
+                    }
+                    Err(err) => {
+                        eprintln!("cannot create the scene: {err}");
+                        None
                     }
                 });
             }

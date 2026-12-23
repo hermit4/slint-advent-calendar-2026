@@ -38,8 +38,8 @@ cargo build --locked && cargo clippy --locked --all-targets && cargo fmt --check
 
 | ファイル | 内容 |
 |---|---|
-| `src/main.rs` | Slint の描画フックの登録。`#![deny(unsafe_code)]` で、`unsafe` を書けなくしている |
-| `src/gl.rs` | OpenGL を直接扱う、唯一のモジュール(`unsafe` はここだけ。各所に `// SAFETY:` を付けている) |
+| `src/main.rs` | Slint の描画フックの登録。`#![deny(unsafe_code)]` で `unsafe` を禁止し、`gl::context_from_api`(`unsafe fn`)を呼ぶ1か所だけに `#[allow(unsafe_code)]` と `// SAFETY:` を付けている |
+| `src/gl.rs` | OpenGL を直接扱うモジュール(`unsafe` を書くのは、ここと、`main.rs` の呼び出し1か所だけ。すべての `unsafe` ブロックに `// SAFETY:` を付け、`unsafe fn` には `# Safety` を書いている) |
 | `src/tree.rs` | ツリーの形(頂点とインデックス)。GL に依存しない |
 | `src/math.rs` | 行列とベクトルの計算。GL に依存しない |
 | `src/color.rs` | 色相から RGB への変換 |

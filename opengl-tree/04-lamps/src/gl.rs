@@ -3,14 +3,17 @@
 //! クレートルートは `#![deny(unsafe_code)]` なので、`unsafe` が書けるのはここだけ
 //! (`main.rs` の `mod gl;` に付けた `#[allow(unsafe_code)]` による)。
 //!
-//! 外に見せる型と関数は、Rust の型の上ではすべて安全な API で、次の約束を型で守る。
+//! `context_from_api` は `unsafe fn` で、呼び出し側が守る前提を `# Safety` に書いてある。
+//! その前提のもとで、次のことは、型と実装で守る。
 //! - GL のオブジェクトは `Drop` で解放する(解放には GL コンテキストがカレントである必要がある)。
 //! - 描画のために変えた GL のステートは、`StateGuard` が元に戻す。
 //! - シェーダーのコンパイルとリンクの失敗は、情報ログ付きの `Err` で返す。
+//! - `Scene::new` は、メッシュの整合を、GL を呼ぶ前に確かめ、不正なら `Err` で返す。
 //!
-//! 一方、型では守れない前提が 2 つある。どちらも呼び出し側(`main.rs`)の約束で成り立っている。
-//! - `context_from_api` には、Slint の描画コールバックで渡された `GraphicsAPI` をそのまま渡すこと。
-//! - このモジュールの型と関数は、GL コンテキストがカレントのとき(Slint の描画コールバックの中)にだけ使うこと。
+//! 一方、型では守れない前提がある。`Gl` と、それから作った値は、GL コンテキストがカレントのとき
+//! (Slint の描画コールバックの中)にだけ使うこと。`Rc` は Rust 側の `glow::Context` の寿命を管理するだけで、
+//! ネイティブのコンテキストが有効かどうかは保証しない。この前提は、`context_from_api` の
+//! `# Safety` として、呼び出し側(`main.rs`)が引き受ける。
 //!
 //! 対象はネイティブ(デスクトップ)ビルドのみ。glow の `Native*` 型を直接使うため、
 //! WebAssembly では動かない。
@@ -36,6 +39,8 @@ pub enum GlError {
     Link { log: String },
     /// シェーダーに期待した uniform が見つからなかった。
     MissingUniform(&'static str),
+    /// メッシュが、GL に渡してよい形ではなかった(GL は呼んでいない)。
+    InvalidMesh(&'static str),
     /// 実行中の GL のバージョンが、このクレートのシェーダーの対象外だった。
     UnsupportedVersion {
         major: u32,
@@ -50,6 +55,7 @@ impl fmt::Display for GlError {
             GlError::Create(what) => write!(f, "failed to create {what}"),
             GlError::Compile { stage, log } => write!(f, "{stage} shader compile error:\n{log}"),
             GlError::Link { log } => write!(f, "program link error:\n{log}"),
+            GlError::InvalidMesh(why) => write!(f, "invalid mesh: {why}"),
             GlError::MissingUniform(name) => write!(f, "uniform `{name}` not found"),
             GlError::UnsupportedVersion {
                 major,
@@ -66,16 +72,24 @@ impl fmt::Display for GlError {
 
 impl std::error::Error for GlError {}
 
-/// Slint から渡された描画 API から GL コンテキストを作る。OpenGL 以外なら `None`。
+/// Slint が渡した描画 API から、GL の関数をロードして `glow::Context` を作る。OpenGL 以外なら `None`。
 ///
-/// 呼び出し側は、Slint の描画コールバックで渡された `api` をそのまま渡すこと。
-/// 自分で作った `GraphicsAPI` は渡してはいけない(下の `SAFETY` の前提が崩れる)。
-pub fn context_from_api(api: &slint::GraphicsAPI<'_>) -> Option<Gl> {
+/// ネイティブの GL コンテキストは作らない。Slint が用意したコンテキストの関数を、
+/// Slint が渡したローダー関数で引くだけである。
+///
+/// # Safety
+///
+/// - `api` は、Slint の描画コールバックが、いま実行中の呼び出しで渡したものであること。
+///   自分で作った `GraphicsAPI`(任意のローダー関数)を渡してはいけない。
+/// - 返した `Gl` と、それを使って作ったこのモジュールの値は、Slint のコンテキストがカレントの間
+///   (`RenderingSetup` から `RenderingTeardown` までのコールバックの中)にだけ使い、
+///   `RenderingTeardown` の中で破棄すること。`Rc` は `glow::Context` の寿命を管理するだけで、
+///   ネイティブのコンテキストが有効かどうかは保証しない。
+pub unsafe fn context_from_api(api: &slint::GraphicsAPI<'_>) -> Option<Gl> {
     match api {
         slint::GraphicsAPI::NativeOpenGL { get_proc_address } => {
-            // SAFETY: ローダー関数は Slint がカレントのコンテキストに対して渡したもので、
-            // 返すアドレスはそのコンテキストの関数。Slint は RenderingSetup から
-            // RenderingTeardown までの間、そのコンテキストを有効に保つ。
+            // SAFETY: 呼び出し側が、この関数の `# Safety` を満たす。つまり `api` は Slint が渡したもので、
+            // ローダー関数は、Slint がカレントにしたコンテキストの関数のアドレスを返す。
             Some(Rc::new(unsafe {
                 glow::Context::from_loader_function_cstr(|name| get_proc_address(name))
             }))
@@ -465,6 +479,7 @@ pub struct Scene {
 
 impl Scene {
     pub fn new(gl: &Gl, mesh: &Mesh) -> Result<Self, GlError> {
+        validate_mesh(mesh)?;
         let vertex = Shader::compile(gl, Stage::Vertex, VERTEX_SHADER)?;
         let fragment = Shader::compile(gl, Stage::Fragment, FRAGMENT_SHADER)?;
         let names = ATTRIBUTES.map(|(name, _)| name);
@@ -540,6 +555,41 @@ impl Scene {
     }
 }
 
+/// メッシュが、GL に渡してよい形かを確かめる。GL は呼ばない。
+///
+/// `Mesh` のフィールドは公開されていて、安全なコードから、どんな値でも入れられる。
+/// `Scene::new` の `unsafe` は、この検査を通ったメッシュだけを前提にしている。
+fn validate_mesh(mesh: &Mesh) -> Result<(), GlError> {
+    let stride = mesh.floats_per_vertex();
+    let attribute_floats: usize = ATTRIBUTES.iter().map(|&(_, size)| size as usize).sum();
+    if stride == 0 || stride != attribute_floats {
+        return Err(GlError::InvalidMesh(
+            "the vertex size does not match the attributes",
+        ));
+    }
+    if mesh.vertices.is_empty() || mesh.indices.is_empty() {
+        return Err(GlError::InvalidMesh("the mesh is empty"));
+    }
+    if !mesh.vertices.len().is_multiple_of(stride) {
+        return Err(GlError::InvalidMesh(
+            "the vertex data is not a whole number of vertices",
+        ));
+    }
+    if !mesh.indices.len().is_multiple_of(3) {
+        return Err(GlError::InvalidMesh(
+            "the indices are not a whole number of triangles",
+        ));
+    }
+    if i32::try_from(mesh.indices.len()).is_err() {
+        return Err(GlError::InvalidMesh("too many indices"));
+    }
+    let vertex_count = mesh.vertices.len() / stride;
+    if mesh.indices.iter().any(|&i| usize::from(i) >= vertex_count) {
+        return Err(GlError::InvalidMesh("an index points outside the vertices"));
+    }
+    Ok(())
+}
+
 /// 数値の列を、GL に渡すバイト列にする(`unsafe` を使わずに済ませる)。
 fn to_bytes<T: Copy, const N: usize>(values: &[T], to: fn(T) -> [u8; N]) -> Vec<u8> {
     values.iter().flat_map(|&v| to(v)).collect()
@@ -557,6 +607,49 @@ mod tests {
             revision: None,
             vendor_info: String::new(),
         }
+    }
+
+    fn good_mesh() -> Mesh {
+        let stride: usize = ATTRIBUTES.iter().map(|&(_, size)| size as usize).sum();
+        Mesh {
+            vertices: vec![0.0; 3 * stride],
+            indices: vec![0, 1, 2],
+        }
+    }
+
+    #[test]
+    fn a_well_formed_mesh_is_valid() {
+        assert!(validate_mesh(&good_mesh()).is_ok());
+    }
+
+    #[test]
+    fn an_empty_mesh_is_rejected() {
+        let mesh = Mesh {
+            vertices: vec![],
+            indices: vec![],
+        };
+        assert!(matches!(validate_mesh(&mesh), Err(GlError::InvalidMesh(_))));
+    }
+
+    #[test]
+    fn an_index_outside_the_vertices_is_rejected() {
+        let mut mesh = good_mesh();
+        mesh.indices[0] = 3;
+        assert!(matches!(validate_mesh(&mesh), Err(GlError::InvalidMesh(_))));
+    }
+
+    #[test]
+    fn a_partial_vertex_is_rejected() {
+        let mut mesh = good_mesh();
+        mesh.vertices.pop();
+        assert!(matches!(validate_mesh(&mesh), Err(GlError::InvalidMesh(_))));
+    }
+
+    #[test]
+    fn indices_that_are_not_triangles_are_rejected() {
+        let mut mesh = good_mesh();
+        mesh.indices.pop();
+        assert!(matches!(validate_mesh(&mesh), Err(GlError::InvalidMesh(_))));
     }
 
     #[test]
