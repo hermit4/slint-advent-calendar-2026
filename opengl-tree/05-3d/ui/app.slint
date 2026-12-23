@@ -1,0 +1,82 @@
+import { Slider, CheckBox } from "std-widgets.slint";
+
+// ツリーと夜空は、Slint の描画の前に OpenGL で描く(アンダーレイ)。ウィンドウの背景は、その前に Slint が塗るので、
+// 夜空で上書きされる。その上に半透明のパネルを重ねる。パネルの操作で、ツリーの電飾の色、向き、見下ろす角度、点滅を変える。
+export component App inherits Window {
+    title: "Slint + OpenGL: Christmas tree";
+    preferred-width: 640px;
+    preferred-height: 480px;
+
+    // 電飾の色相(度、0〜360)、ツリーの向き(y 軸まわり、度)、見下ろす角度(x 軸まわり、度)、点滅するか。
+    // Rust 側が描画のたびに読む。
+    in-out property <float> hue: 0;
+    in-out property <float> yaw: 30;
+    in-out property <float> pitch: 8;
+    in-out property <bool> blinking: false;
+    // 点滅の切り替え。Rust 側で、再描画を要求するタイマーの開始と停止に使う。
+    callback blink-toggled(bool);
+
+    Rectangle {
+        x: 16px;
+        y: 16px;
+        width: 240px;
+        height: 242px;
+        background: #101820d0;
+        border-radius: 8px;
+
+        VerticalLayout {
+            padding: 12px;
+            spacing: 6px;
+
+            Text {
+                text: "電飾の色相 \{round(root.hue)}°";
+                color: white;
+            }
+
+            Slider {
+                minimum: 0;
+                maximum: 360;
+                value <=> root.hue;
+            }
+
+            Text {
+                text: "向き \{round(root.yaw)}°";
+                color: white;
+            }
+
+            Slider {
+                minimum: 0;
+                maximum: 360;
+                value <=> root.yaw;
+            }
+
+            Text {
+                text: "見下ろす角度 \{round(root.pitch)}°";
+                color: white;
+            }
+
+            Slider {
+                minimum: -20;
+                maximum: 60;
+                value <=> root.pitch;
+            }
+
+            HorizontalLayout {
+                spacing: 4px;
+
+                CheckBox {
+                    checked <=> root.blinking;
+                    toggled => {
+                        root.blink-toggled(self.checked);
+                    }
+                }
+
+                Text {
+                    text: "点滅";
+                    color: white;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}

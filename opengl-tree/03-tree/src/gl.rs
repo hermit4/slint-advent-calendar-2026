@@ -1,0 +1,548 @@
+//! OpenGL を直接扱う、このクレートで唯一のモジュール。
+//!
+//! クレートルートは `#![deny(unsafe_code)]` なので、`unsafe` が書けるのはここだけ
+//! (`main.rs` の `mod gl;` に付けた `#[allow(unsafe_code)]` による)。
+//!
+//! 外に見せる型と関数は、Rust の型の上ではすべて安全な API で、次の約束を型で守る。
+//! - GL のオブジェクトは `Drop` で解放する(解放には GL コンテキストがカレントである必要がある)。
+//! - 描画のために変えた GL のステートは、`StateGuard` が元に戻す。
+//! - シェーダーのコンパイルとリンクの失敗は、情報ログ付きの `Err` で返す。
+//!
+//! 一方、型では守れない前提が 2 つある。どちらも呼び出し側(`main.rs`)の約束で成り立っている。
+//! - `context_from_api` には、Slint の描画コールバックで渡された `GraphicsAPI` をそのまま渡すこと。
+//! - このモジュールの型と関数は、GL コンテキストがカレントのとき(Slint の描画コールバックの中)にだけ使うこと。
+//!
+//! 対象はネイティブ(デスクトップ)ビルドのみ。glow の `Native*` 型を直接使うため、
+//! WebAssembly では動かない。
+use std::fmt;
+use std::num::NonZeroU32;
+use std::rc::Rc;
+
+use glow::HasContext;
+
+use crate::tree::{ATTRIBUTES, Mesh};
+
+/// 共有する GL コンテキスト。オブジェクトは自分の参照を持ち、解放のときに使う。
+pub type Gl = Rc<glow::Context>;
+
+/// GL まわりのエラー。
+#[derive(Debug)]
+pub enum GlError {
+    /// オブジェクトの生成に失敗した。
+    Create(String),
+    /// シェーダーのコンパイルに失敗した。`log` はシェーダーの情報ログ。
+    Compile { stage: &'static str, log: String },
+    /// プログラムのリンクに失敗した。`log` はプログラムの情報ログ。
+    Link { log: String },
+    /// シェーダーに期待した uniform が見つからなかった。
+    MissingUniform(&'static str),
+    /// 実行中の GL のバージョンが、このクレートのシェーダーの対象外だった。
+    UnsupportedVersion {
+        major: u32,
+        minor: u32,
+        is_embedded: bool,
+    },
+}
+
+impl fmt::Display for GlError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            GlError::Create(what) => write!(f, "failed to create {what}"),
+            GlError::Compile { stage, log } => write!(f, "{stage} shader compile error:\n{log}"),
+            GlError::Link { log } => write!(f, "program link error:\n{log}"),
+            GlError::MissingUniform(name) => write!(f, "uniform `{name}` not found"),
+            GlError::UnsupportedVersion {
+                major,
+                minor,
+                is_embedded,
+            } => write!(
+                f,
+                "{} {major}.{minor} is not supported (OpenGL 3.3 or later, or OpenGL ES 3.0 or later, is required)",
+                if *is_embedded { "OpenGL ES" } else { "OpenGL" }
+            ),
+        }
+    }
+}
+
+impl std::error::Error for GlError {}
+
+/// Slint から渡された描画 API から GL コンテキストを作る。OpenGL 以外なら `None`。
+///
+/// 呼び出し側は、Slint の描画コールバックで渡された `api` をそのまま渡すこと。
+/// 自分で作った `GraphicsAPI` は渡してはいけない(下の `SAFETY` の前提が崩れる)。
+pub fn context_from_api(api: &slint::GraphicsAPI<'_>) -> Option<Gl> {
+    match api {
+        slint::GraphicsAPI::NativeOpenGL { get_proc_address } => {
+            // SAFETY: ローダー関数は Slint がカレントのコンテキストに対して渡したもので、
+            // 返すアドレスはそのコンテキストの関数。Slint は RenderingSetup から
+            // RenderingTeardown までの間、そのコンテキストを有効に保つ。
+            Some(Rc::new(unsafe {
+                glow::Context::from_loader_function_cstr(|name| get_proc_address(name))
+            }))
+        }
+        _ => None,
+    }
+}
+
+/// 実行中の GL のバージョンを人が読める形にする(例: `OpenGL 4.5`、`OpenGL ES 3.0`)。
+pub fn version_string(gl: &Gl) -> String {
+    let v = gl.version();
+    format!(
+        "{} {}.{}",
+        if v.is_embedded { "OpenGL ES" } else { "OpenGL" },
+        v.major,
+        v.minor
+    )
+}
+
+// ---------------------------------------------------------------------------
+// GL ステートの保存と復元
+// ---------------------------------------------------------------------------
+
+/// 描画のために触る GL のステートを保存し、スコープを抜けるときに元へ戻すガード。
+///
+/// Slint 自身も同じコンテキストで描画するため、こちらが変えたステートを残すと
+/// Slint の描画を壊すことがある(Slint の `RenderingState` のドキュメントが、保存と復元を求めている)。
+/// 保存するのは次のもの。
+/// - カレントのプログラム、頂点配列、`ARRAY_BUFFER` のバインド
+/// - クリア色
+/// - 機能の有効・無効(カリング、深度テスト、シザー、ステンシル、ブレンド)
+///
+/// `ELEMENT_ARRAY_BUFFER` のバインドは頂点配列に属するので、保存の対象外。
+/// ここにないステート(テクスチャのバインド、ビューポートなど)は、変えてはいけない。
+pub struct StateGuard<'a> {
+    gl: &'a glow::Context,
+    program: Option<glow::Program>,
+    vao: Option<glow::VertexArray>,
+    array_buffer: Option<glow::Buffer>,
+    clear_color: [f32; 4],
+    capabilities: [(u32, bool); 5],
+}
+
+const CAPABILITIES: [u32; 5] = [
+    glow::CULL_FACE,
+    glow::DEPTH_TEST,
+    glow::SCISSOR_TEST,
+    glow::STENCIL_TEST,
+    glow::BLEND,
+];
+
+impl<'a> StateGuard<'a> {
+    pub fn save(gl: &'a Gl) -> Self {
+        let gl: &glow::Context = gl;
+        let mut clear_color = [0.0f32; 4];
+        // SAFETY: コンテキストはカレントであり、どの呼び出しも状態の読み取りだけ。
+        // glow の `Native*` のオブジェクトは `NonZeroU32` を包んでいるので、
+        // 名前 0(バインドなし)は `non_zero` で `None` に直している。
+        unsafe {
+            gl.get_parameter_f32_slice(glow::COLOR_CLEAR_VALUE, &mut clear_color);
+            Self {
+                gl,
+                program: non_zero(gl.get_parameter_i32(glow::CURRENT_PROGRAM))
+                    .map(glow::NativeProgram),
+                vao: non_zero(gl.get_parameter_i32(glow::VERTEX_ARRAY_BINDING))
+                    .map(glow::NativeVertexArray),
+                array_buffer: non_zero(gl.get_parameter_i32(glow::ARRAY_BUFFER_BINDING))
+                    .map(glow::NativeBuffer),
+                clear_color,
+                capabilities: CAPABILITIES.map(|cap| (cap, gl.is_enabled(cap))),
+            }
+        }
+    }
+
+    /// 描画に影響する機能(カリング、深度テスト、シザー、ステンシル、ブレンド)をすべて無効にする。
+    /// 元の状態は、このガードが破棄されるときに戻る。
+    pub fn disable_capabilities(&self) {
+        // SAFETY: コンテキストはカレントであり、機能の無効化だけを行う。
+        unsafe {
+            for cap in CAPABILITIES {
+                self.gl.disable(cap);
+            }
+        }
+    }
+
+    /// 色バッファを単色で塗る。変更するクリア色は、このガードが破棄されるときに戻る。
+    pub fn clear(&self, rgba: [f32; 4]) {
+        // SAFETY: コンテキストはカレントであり、色バッファのクリアだけを行う。
+        unsafe {
+            self.gl.clear_color(rgba[0], rgba[1], rgba[2], rgba[3]);
+            self.gl.clear(glow::COLOR_BUFFER_BIT);
+        }
+    }
+}
+
+impl Drop for StateGuard<'_> {
+    fn drop(&mut self) {
+        // SAFETY: 保存した名前は、保存した時点で有効だったオブジェクトのもの。
+        // Slint がその間に削除することはない(同じ描画コールバックの中で使うため)。
+        unsafe {
+            for (cap, enabled) in self.capabilities {
+                if enabled {
+                    self.gl.enable(cap);
+                } else {
+                    self.gl.disable(cap);
+                }
+            }
+            let [r, g, b, a] = self.clear_color;
+            self.gl.clear_color(r, g, b, a);
+            self.gl.bind_buffer(glow::ARRAY_BUFFER, self.array_buffer);
+            self.gl.bind_vertex_array(self.vao);
+            self.gl.use_program(self.program);
+        }
+    }
+}
+
+fn non_zero(name: i32) -> Option<NonZeroU32> {
+    u32::try_from(name).ok().and_then(NonZeroU32::new)
+}
+
+// ---------------------------------------------------------------------------
+// GL オブジェクト(Drop で解放する)
+// ---------------------------------------------------------------------------
+
+/// 頂点シェーダーとフラグメントシェーダーのどちらか。
+#[derive(Clone, Copy)]
+pub enum Stage {
+    Vertex,
+    Fragment,
+}
+
+impl Stage {
+    fn name(self) -> &'static str {
+        match self {
+            Stage::Vertex => "vertex",
+            Stage::Fragment => "fragment",
+        }
+    }
+
+    fn kind(self) -> u32 {
+        match self {
+            Stage::Vertex => glow::VERTEX_SHADER,
+            Stage::Fragment => glow::FRAGMENT_SHADER,
+        }
+    }
+}
+
+pub struct Shader {
+    gl: Gl,
+    raw: glow::Shader,
+}
+
+impl Shader {
+    /// `body` の前に、実行中の GL のバージョンに合う先頭部分を付けてコンパイルする。
+    pub fn compile(gl: &Gl, stage: Stage, body: &str) -> Result<Self, GlError> {
+        let source = format!("{}{body}", shader_prelude(gl.version())?);
+        // SAFETY: コンテキストはカレント。生成した名前は直後に `Self` が所有する。
+        unsafe {
+            let raw = gl.create_shader(stage.kind()).map_err(GlError::Create)?;
+            let shader = Self {
+                gl: Rc::clone(gl),
+                raw,
+            };
+            gl.shader_source(raw, &source);
+            gl.compile_shader(raw);
+            if !gl.get_shader_compile_status(raw) {
+                // シェーダーの失敗は、シェーダーの情報ログを読む。
+                let log = gl.get_shader_info_log(raw);
+                return Err(GlError::Compile {
+                    stage: stage.name(),
+                    log,
+                });
+            }
+            Ok(shader)
+        }
+    }
+}
+
+impl Drop for Shader {
+    fn drop(&mut self) {
+        // SAFETY: `raw` は `compile` で作った、まだ削除していないシェーダー。
+        unsafe { self.gl.delete_shader(self.raw) }
+    }
+}
+
+pub struct Program {
+    gl: Gl,
+    raw: glow::Program,
+}
+
+impl Program {
+    /// 頂点属性を、`attributes` の並びの順に位置 0、1、…へバインドしてリンクする。
+    pub fn link(
+        gl: &Gl,
+        vertex: &Shader,
+        fragment: &Shader,
+        attributes: &[&str],
+    ) -> Result<Self, GlError> {
+        // SAFETY: コンテキストはカレント。生成した名前は直後に `Self` が所有する。
+        unsafe {
+            let raw = gl.create_program().map_err(GlError::Create)?;
+            let program = Self {
+                gl: Rc::clone(gl),
+                raw,
+            };
+            gl.attach_shader(raw, vertex.raw);
+            gl.attach_shader(raw, fragment.raw);
+            for (location, name) in (0u32..).zip(attributes) {
+                gl.bind_attrib_location(raw, location, name);
+            }
+            gl.link_program(raw);
+            // リンクの後は、シェーダーを外しておく(シェーダー自体は呼び出し側が破棄する)。
+            gl.detach_shader(raw, vertex.raw);
+            gl.detach_shader(raw, fragment.raw);
+            if !gl.get_program_link_status(raw) {
+                // プログラムの失敗は、プログラムの情報ログを読む(シェーダーのものとは別)。
+                let log = gl.get_program_info_log(raw);
+                return Err(GlError::Link { log });
+            }
+            Ok(program)
+        }
+    }
+
+    fn uniform(&self, name: &'static str) -> Result<glow::UniformLocation, GlError> {
+        // SAFETY: コンテキストはカレントで、`raw` は有効なプログラム。
+        unsafe { self.gl.get_uniform_location(self.raw, name) }.ok_or(GlError::MissingUniform(name))
+    }
+}
+
+impl Drop for Program {
+    fn drop(&mut self) {
+        // SAFETY: `raw` は `link` で作った、まだ削除していないプログラム。
+        unsafe { self.gl.delete_program(self.raw) }
+    }
+}
+
+pub struct Buffer {
+    gl: Gl,
+    raw: glow::Buffer,
+}
+
+impl Buffer {
+    /// `target` にバインドして `data` を転送する。バインドは、呼び出し側の `StateGuard` が戻す。
+    pub fn new(gl: &Gl, target: u32, data: &[u8]) -> Result<Self, GlError> {
+        // SAFETY: コンテキストはカレント。`data` はこの呼び出しの間、有効なバイト列。
+        unsafe {
+            let raw = gl.create_buffer().map_err(GlError::Create)?;
+            let buffer = Self {
+                gl: Rc::clone(gl),
+                raw,
+            };
+            gl.bind_buffer(target, Some(raw));
+            gl.buffer_data_u8_slice(target, data, glow::STATIC_DRAW);
+            Ok(buffer)
+        }
+    }
+}
+
+impl Drop for Buffer {
+    fn drop(&mut self) {
+        // SAFETY: `raw` は `new` で作った、まだ削除していないバッファ。
+        unsafe { self.gl.delete_buffer(self.raw) }
+    }
+}
+
+pub struct VertexArray {
+    gl: Gl,
+    raw: glow::VertexArray,
+}
+
+impl VertexArray {
+    pub fn new(gl: &Gl) -> Result<Self, GlError> {
+        // SAFETY: コンテキストはカレント。
+        let raw = unsafe { gl.create_vertex_array() }.map_err(GlError::Create)?;
+        Ok(Self {
+            gl: Rc::clone(gl),
+            raw,
+        })
+    }
+}
+
+impl Drop for VertexArray {
+    fn drop(&mut self) {
+        // SAFETY: `raw` は `new` で作った、まだ削除していない頂点配列。
+        unsafe { self.gl.delete_vertex_array(self.raw) }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// シェーダーの先頭部分(GL のバージョンに合わせる)
+// ---------------------------------------------------------------------------
+
+/// 実行中の GL のバージョンに合わせた `#version` 行を返す。
+///
+/// 対象は、デスクトップの OpenGL 3.3 以上(`#version 330 core`)と、OpenGL ES 3.0 以上
+/// (`#version 300 es`)の 2 つだけ。どちらも `in` / `out` の書き方が同じなので、
+/// シェーダーの本体は 1 通りで書ける。それ以外のバージョンは `UnsupportedVersion` で返す。
+fn shader_prelude(version: &glow::Version) -> Result<&'static str, GlError> {
+    let (major, minor) = (version.major, version.minor);
+    if !version.is_embedded && (major, minor) >= (3, 3) {
+        Ok("#version 330 core\n")
+    } else if version.is_embedded && major >= 3 {
+        // ES の mediump は、実装によっては 16 ビット程度の精度しかない。時間のように増え続ける値のために、highp にする。
+        Ok("#version 300 es\nprecision highp float;\n")
+    } else {
+        Err(GlError::UnsupportedVersion {
+            major,
+            minor,
+            is_embedded: version.is_embedded,
+        })
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 場面(クリスマスツリー)
+// ---------------------------------------------------------------------------
+
+const VERTEX_SHADER: &str = "
+in vec2 position;
+in vec3 color;
+out vec3 v_color;
+uniform float u_aspect;
+void main() {
+    v_color = color;
+    vec2 p = position * 0.85;
+    p.x /= u_aspect;
+    gl_Position = vec4(p, 0.0, 1.0);
+}
+";
+
+const FRAGMENT_SHADER: &str = "
+in vec3 v_color;
+out vec4 frag_color;
+void main() {
+    frag_color = vec4(v_color, 1.0);
+}
+";
+
+/// 背景(夜空)の色。
+const BACKGROUND: [f32; 4] = [0.04, 0.07, 0.16, 1.0];
+
+/// 1 フレームの描画に必要な値。
+pub struct SceneParams {
+    /// ウィンドウの幅 / 高さ。図形が引き伸ばされないようにする。
+    pub aspect: f32,
+}
+
+/// メッシュ(頂点とインデックス)をインデックス描画する場面。
+pub struct Scene {
+    // フィールドは宣言順に破棄される。いずれも自分でコンテキストの参照を持つ。
+    program: Program,
+    vao: VertexArray,
+    _vertices: Buffer,
+    _indices: Buffer,
+    aspect: glow::UniformLocation,
+    index_count: i32,
+    gl: Gl,
+}
+
+impl Scene {
+    pub fn new(gl: &Gl, mesh: &Mesh) -> Result<Self, GlError> {
+        let vertex = Shader::compile(gl, Stage::Vertex, VERTEX_SHADER)?;
+        let fragment = Shader::compile(gl, Stage::Fragment, FRAGMENT_SHADER)?;
+        let names = ATTRIBUTES.map(|(name, _)| name);
+        let program = Program::link(gl, &vertex, &fragment, &names)?;
+        let aspect = program.uniform("u_aspect")?;
+
+        // 頂点配列とバッファの準備でバインドが変わるので、終わったら元に戻す。
+        let _guard = StateGuard::save(gl);
+        let vao = VertexArray::new(gl)?;
+        // SAFETY: コンテキストはカレント。頂点配列をバインドしてから、その中でバッファをバインドする。
+        // 属性の位置は `Program::link` が `ATTRIBUTES` の並びでバインドしたものと同じ。
+        let (vertices, indices) = unsafe {
+            gl.bind_vertex_array(Some(vao.raw));
+            let vertices = Buffer::new(
+                gl,
+                glow::ARRAY_BUFFER,
+                &to_bytes(&mesh.vertices, f32::to_ne_bytes),
+            )?;
+            let stride = (mesh.floats_per_vertex() * size_of::<f32>()) as i32;
+            let mut offset = 0;
+            for (location, (_, size)) in (0u32..).zip(ATTRIBUTES) {
+                gl.enable_vertex_attrib_array(location);
+                gl.vertex_attrib_pointer_f32(location, size, glow::FLOAT, false, stride, offset);
+                offset += size * size_of::<f32>() as i32;
+            }
+            let indices = Buffer::new(
+                gl,
+                glow::ELEMENT_ARRAY_BUFFER,
+                &to_bytes(&mesh.indices, u16::to_ne_bytes),
+            )?;
+            (vertices, indices)
+        };
+
+        Ok(Self {
+            program,
+            vao,
+            _vertices: vertices,
+            _indices: indices,
+            aspect,
+            index_count: mesh.indices.len() as i32,
+            gl: Rc::clone(gl),
+        })
+    }
+
+    pub fn draw(&self, params: &SceneParams) {
+        let gl: &Gl = &self.gl;
+        let guard = StateGuard::save(gl);
+        guard.disable_capabilities();
+        guard.clear(BACKGROUND);
+        // SAFETY: コンテキストはカレントで、使うオブジェクトはどれも `self` が所有していて有効。
+        // インデックスの数は `Scene::new` でバッファに転送した長さで、
+        // `ELEMENT_ARRAY_BUFFER` は頂点配列にバインドされている。
+        unsafe {
+            gl.use_program(Some(self.program.raw));
+            gl.bind_vertex_array(Some(self.vao.raw));
+            gl.uniform_1_f32(Some(&self.aspect), params.aspect);
+            gl.draw_elements(glow::TRIANGLES, self.index_count, glow::UNSIGNED_SHORT, 0);
+        }
+        // `guard` がここで破棄され、ステートが元に戻る。
+    }
+}
+
+/// 数値の列を、GL に渡すバイト列にする(`unsafe` を使わずに済ませる)。
+fn to_bytes<T: Copy, const N: usize>(values: &[T], to: fn(T) -> [u8; N]) -> Vec<u8> {
+    values.iter().flat_map(|&v| to(v)).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn version(major: u32, minor: u32, is_embedded: bool) -> glow::Version {
+        glow::Version {
+            major,
+            minor,
+            is_embedded,
+            revision: None,
+            vendor_info: String::new(),
+        }
+    }
+
+    #[test]
+    fn supported_versions_get_a_version_line() {
+        assert_eq!(
+            shader_prelude(&version(3, 3, false)).unwrap(),
+            "#version 330 core\n"
+        );
+        assert_eq!(
+            shader_prelude(&version(4, 5, false)).unwrap(),
+            "#version 330 core\n"
+        );
+        for minor in [0, 2] {
+            let prelude = shader_prelude(&version(3, minor, true)).unwrap();
+            assert!(prelude.starts_with("#version 300 es"));
+        }
+    }
+
+    #[test]
+    fn older_versions_are_an_error() {
+        for (major, minor, is_embedded) in [(2, 1, false), (3, 2, false), (2, 0, true)] {
+            let result = shader_prelude(&version(major, minor, is_embedded));
+            assert!(matches!(
+                result,
+                Err(GlError::UnsupportedVersion { major: m, minor: n, is_embedded: e })
+                    if (m, n, e) == (major, minor, is_embedded)
+            ));
+        }
+    }
+}
